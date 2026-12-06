@@ -44,5 +44,10 @@
       (call-interactively #'rg/trace-feedback-submit-trace)))
   (defalias 'rg/trace-feedback-submit #'rg/review-submit))
 
+(let ((stamp (expand-file-name "rg-cqa-l1-stamp.el"
+                               (file-name-directory rg/trace-feedback-answer-export-file))))
+  (when (file-readable-p stamp)
+    (load stamp nil 'nomessage)))
+
 (provide 'rg-trace-feedback)
 ;;; rg-trace-feedback.el ends here
