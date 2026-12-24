@@ -139,6 +139,7 @@
     "module rg-compat"
     "module rg-prose"
     "module rg-snapper"
+    "module rg-ui"
     "module rg-vale"
     "module rg-org-visual")
   "config.el load! helpers that rg/health-local-modules must gate.")

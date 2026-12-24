@@ -1,8 +1,8 @@
 #+TITLE: Emacs Literate Package Additions
-#+AUTHOR: Rohit Goswami (HaoZeke) <rohit.goswami@aol.com>
+#+AUTHOR: Rohit Goswami (HaoZeke) <rgoswami@ieee.org>
 #+DATE: 2020:04:09
 #+HTML_LINK_HOME: https://dotdoom.rgoswami.me
-#+HTML_HEAD_EXTRA: <script defer src="https://antics-api.turtletech.us/antics.js"></script>
+#+HTML_HEAD_EXTRA: <script defer src="https://antics-api.turtletech.us/antics.js" data-errors="true"></script>
 #+PROPERTY: header-args+ :tangle (concat doom-private-dir "packages.el")
 #+PROPERTY: header-args+ :comments link
 #+STARTUP: outline
