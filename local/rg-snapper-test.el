@@ -134,8 +134,8 @@
                    "First para one. First para two.\n\nSecond para one.\nSecond para two.\n"))))
 
 (ert-deftest rg-snapper-register-apheleia-wires-prose-modes ()
-  (let ((apheleia-formatters nil)
-        (apheleia-mode-alist nil))
+  (dlet ((apheleia-formatters nil)
+         (apheleia-mode-alist nil))
     (cl-letf (((symbol-function 'rg/snapper-find-executable)
                (lambda () "/usr/local/bin/snapper-fmt")))
       (rg/snapper-register-apheleia)
