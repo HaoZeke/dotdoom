@@ -111,6 +111,18 @@
   --badge-todo-fg: #92400e;
   --badge-done-bg: #dcfce7;
   --badge-done-fg: #166534;
+  --syn-comment: #5c5751;
+  --syn-doc: #4a5548;
+  --syn-keyword: #005b4f;
+  --syn-builtin: #5e3582;
+  --syn-string: #245d32;
+  --syn-function: #0f4c81;
+  --syn-variable: #8a3d0e;
+  --syn-constant: #9a3412;
+  --syn-type: #0b5e6b;
+  --syn-preproc: #7c2d6e;
+  --syn-warning: #a61c1c;
+  --syn-regexp: #7a4900;
 }
 
 [data-theme="dark"] {
@@ -141,6 +153,18 @@
   --badge-todo-fg: #fcd34d;
   --badge-done-bg: #14532d;
   --badge-done-fg: #86efac;
+  --syn-comment: #a29c94;
+  --syn-doc: #9db59c;
+  --syn-keyword: #5fd3c6;
+  --syn-builtin: #c9a7eb;
+  --syn-string: #8ad194;
+  --syn-function: #7ec1ff;
+  --syn-variable: #f2ad73;
+  --syn-constant: #f1db4b;
+  --syn-type: #76d7ea;
+  --syn-preproc: #e59cd4;
+  --syn-warning: #ff8a80;
+  --syn-regexp: #e8bc72;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -172,6 +196,18 @@
     --badge-todo-fg: #fcd34d;
     --badge-done-bg: #14532d;
     --badge-done-fg: #86efac;
+    --syn-comment: #a29c94;
+    --syn-doc: #9db59c;
+    --syn-keyword: #5fd3c6;
+    --syn-builtin: #c9a7eb;
+    --syn-string: #8ad194;
+    --syn-function: #7ec1ff;
+    --syn-variable: #f2ad73;
+    --syn-constant: #f1db4b;
+    --syn-type: #76d7ea;
+    --syn-preproc: #e59cd4;
+    --syn-warning: #ff8a80;
+    --syn-regexp: #e8bc72;
   }
 }
 
@@ -843,6 +879,68 @@ kbd {
 
 .org-src-container.has-toolbar pre {
   border-radius: 0 0 var(--radius-md) var(--radius-md);
+}
+
+/* Native Emacs font-lock syntax highlighting (WCAG 2.2 AA >= 6.3:1) */
+.doc-content pre .org-comment,
+.doc-content pre .org-comment-delimiter {
+  color: var(--syn-comment);
+  font-style: italic;
+}
+
+.doc-content pre .org-doc {
+  color: var(--syn-doc);
+  font-style: italic;
+}
+
+.doc-content pre .org-keyword {
+  color: var(--syn-keyword);
+  font-weight: 600;
+}
+
+.doc-content pre .org-builtin {
+  color: var(--syn-builtin);
+}
+
+.doc-content pre .org-string {
+  color: var(--syn-string);
+}
+
+.doc-content pre .org-function-name {
+  color: var(--syn-function);
+  font-weight: 600;
+}
+
+.doc-content pre .org-variable-name {
+  color: var(--syn-variable);
+}
+
+.doc-content pre .org-constant {
+  color: var(--syn-constant);
+}
+
+.doc-content pre .org-type {
+  color: var(--syn-type);
+  font-weight: 600;
+}
+
+.doc-content pre .org-preprocessor,
+.doc-content pre .org-sh-quoted-exec {
+  color: var(--syn-preproc);
+}
+
+.doc-content pre .org-warning {
+  color: var(--syn-warning);
+  font-weight: 700;
+}
+
+.doc-content pre .org-negation-char {
+  color: var(--syn-warning);
+  font-weight: 600;
+}
+
+.doc-content pre .org-regexp {
+  color: var(--syn-regexp);
 }
 
 /* Tables */
