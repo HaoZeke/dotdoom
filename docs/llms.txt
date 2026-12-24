@@ -1,0 +1,23 @@
+# dotDOOM
+
+> Literate Doom Emacs configuration maintained by Rohit Goswami (HaoZeke), featuring modular ERT-tested Emacs Lisp helpers, Snapper semantic line breaks, and reproducible Org documentation.
+
+## Documentation Pages
+
+- [Overview](https://dotdoom.rgoswami.me/): Architecture, quickstart, Snapper workflow, and release process.
+- [Configuration](https://dotdoom.rgoswami.me/config.html): Literate config.org covering daemon-safe fonts, Colemak navigation, scientific writing, BibTeX, Snapper, and Org publishing.
+- [Packages](https://dotdoom.rgoswami.me/packages.html): Curated Doom Emacs package declarations for Org-Roam, citations, and language tooling.
+
+## Repository Sources
+
+- [GitHub Repository](https://github.com/HaoZeke/dotdoom)
+- [init.el](https://github.com/HaoZeke/dotdoom/blob/main/init.el): Enabled Doom modules and startup flags.
+- [config.org](https://github.com/HaoZeke/dotdoom/blob/main/config.org): Canonical literate configuration source.
+- [packages.org](https://github.com/HaoZeke/dotdoom/blob/main/packages.org): Canonical literate package source.
+- [local/](https://github.com/HaoZeke/dotdoom/tree/main/local): Standalone Emacs Lisp modules and ERT tests.
+
+## Verification Commands
+
+- `scripts/test-local-elisp`: Run all local ERT test suites in batch Emacs.
+- `scripts/tangle-doom-config`: Tangle `config.org` and `packages.org`.
+- `scripts/publish-docs --check`: Rebuild and verify the static HTML5 site.

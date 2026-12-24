@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+repo_root="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+cd "${repo_root}"
+
+fn="rg/publish-batch-build"
+if [[ "${1:-}" == "--check" ]]; then
+  fn="rg/publish-batch-check"
+elif [[ $# -gt 0 ]]; then
+  printf 'Usage: %s [--check]\n' "$0" >&2
+  exit 2
+fi
+
+exec emacs --batch -Q --eval '(setq load-prefer-newer t)' \
+  -L local -l local/rg-publish.el -f "${fn}"
