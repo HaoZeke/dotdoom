@@ -1,13 +1,16 @@
 ;;; rg-publish.el --- Deterministic HTML5 static site builder for dotdoom -*- lexical-binding: t; -*-
 
 (require 'cl-lib)
+(require 'font-lock)
 (require 'json)
 (require 'org)
+(require 'org-src)
 (require 'ox)
 (require 'ox-html)
 (require 'subr-x)
 
 (defvar org-publish-project-alist)
+(declare-function sh-set-shell "sh-script" (shell &optional no-query-flag insert-flag))
 
 (defconst rg/publish-site-origin "https://dotdoom.rgoswami.me"
   "Canonical origin URL for the published dotdoom documentation site.")
@@ -111,6 +114,168 @@
     (setq s (replace-regexp-in-string "href=\"local/async-ox\\.el\"" (format "href=\"%slocal/async-ox.el\"" blob) s t t))
     s))
 
+(defconst rg/publish--face-class-alist
+  '((font-lock-comment-delimiter-face . "org-comment-delimiter")
+    (font-lock-comment-face . "org-comment")
+    (font-lock-doc-face . "org-doc")
+    (font-lock-doc-markup-face . "org-doc")
+    (font-lock-string-face . "org-string")
+    (font-lock-keyword-face . "org-keyword")
+    (font-lock-builtin-face . "org-builtin")
+    (font-lock-constant-face . "org-constant")
+    (font-lock-function-name-face . "org-function-name")
+    (font-lock-function-call-face . "org-function-name")
+    (font-lock-variable-name-face . "org-variable-name")
+    (font-lock-property-name-face . "org-variable-name")
+    (font-lock-type-face . "org-type")
+    (font-lock-preprocessor-face . "org-preprocessor")
+    (font-lock-warning-face . "org-warning")
+    (font-lock-negation-char-face . "org-negation-char")
+    (font-lock-regexp-grouping-backslash . "org-regexp")
+    (font-lock-regexp-grouping-construct . "org-regexp")
+    (font-lock-escape-face . "org-constant")
+    (font-lock-number-face . "org-constant")
+    (sh-quoted-exec . "org-sh-quoted-exec")
+    (sh-heredoc . "org-string")
+    (sh-escaped-newline . "org-constant"))
+  "Canonical mapping from Emacs font-lock faces to HTML CSS classes.")
+
+(defconst rg/publish--doom-elisp-keywords
+  (list
+   (cons (concat "("
+                 (regexp-opt
+                  '("after!" "use-package!" "package!" "unpin!"
+                    "disable-packages!" "load!" "map!" "add-hook!"
+                    "remove-hook!" "setq-hook!" "letf!" "modulep!"
+                    "cmd!" "cmd!!" "defadvice!" "doom!"
+                    "set-file-template!" "set-eglot-client!" "set-formatter!"
+                    "set-company-backend!" "set-popup-rule!"
+                    "set-lookup-handlers!" "set-electric!"
+                    "set-eval-handler!" "set-pretty-symbols!"
+                    "nmap" "vmap" "imap" "general-define-key")
+                  'symbols))
+         '(1 'font-lock-keyword-face))
+   '("(defadvice![ \t]+\\(\\(?:\\sw\\|\\s_\\)+\\)"
+     (1 'font-lock-function-name-face))
+   '("(\\(?:use-package!\\|package!\\|after!\\)[ \t]+\\(\\(?:\\sw\\|\\s_\\)+\\)"
+     (1 'font-lock-type-face))
+   (cons (regexp-opt '("t" "nil" "IS-MAC" "IS-LINUX" "IS-WINDOWS" "IS-BSD") 'symbols)
+         ''font-lock-constant-face)
+   '("#'\\(\\(?:\\sw\\|\\s_\\)+\\)"
+     (1 'font-lock-function-name-face)))
+  "Extra font-lock rules so Doom Emacs macros highlight like live Doom.")
+
+(defconst rg/publish--sh-extra-keywords
+  '(("\\(?:^\\|[ \t]\\)\\(--[a-zA-Z0-9][a-zA-Z0-9_-]*\\)"
+     (1 'font-lock-builtin-face)))
+  "Extra font-lock rules highlighting long CLI flags in shell code blocks.")
+
+(defun rg/publish--face-to-class (face)
+  "Resolve Emacs FACE specification to a canonical CSS class string, or nil."
+  (cond
+   ((null face) nil)
+   ((symbolp face)
+    (alist-get face rg/publish--face-class-alist))
+   ((and (consp face) (keywordp (car face)))
+    (rg/publish--face-to-class (plist-get face :inherit)))
+   ((consp face)
+    (cl-some #'rg/publish--face-to-class face))
+   (t nil)))
+
+(defun rg/publish--lang-mode (lang)
+  "Return a callable Emacs major mode symbol for Org language LANG, or nil."
+  (when (and lang (not (string-empty-p (string-trim lang))))
+    (let* ((norm (downcase (string-trim lang)))
+           (mode (pcase norm
+                   ((or "emacs-lisp" "elisp") 'emacs-lisp-mode)
+                   ((or "bash" "sh" "shell" "zsh") 'sh-mode)
+                   ("org" 'org-mode)
+                   ((or "latex" "tex") 'latex-mode)
+                   ("bibtex" 'bibtex-mode)
+                   ("python" 'python-mode)
+                   ("toml" 'conf-toml-mode)
+                   ("json" 'js-mode)
+                   ("css" 'css-mode)
+                   ("html" 'html-mode)
+                   ("c" 'c-mode)
+                   ((or "c++" "cpp") 'c++-mode)
+                   (_ (org-src-get-lang-mode norm)))))
+      (when (functionp mode)
+        mode))))
+
+(defun rg/publish--emit-styled-line (text cls out)
+  "Push HTML for single-line TEXT with optional CSS class CLS onto OUT."
+  (if (string-empty-p text)
+      out
+    (let ((escaped (org-html-encode-plain-text text)))
+      (cons (if cls
+                (format "<span class=\"%s\">%s</span>" cls escaped)
+              escaped)
+            out))))
+
+(defun rg/publish--buffer-to-html ()
+  "Convert the current font-locked buffer to deterministic HTML span markup."
+  (let ((pos (point-min))
+        (end (point-max))
+        (out nil)
+        (pending-cls nil)
+        (pending-parts nil))
+    (cl-labels
+        ((flush ()
+           (when pending-parts
+             (setq out (rg/publish--emit-styled-line
+                        (apply #'concat (nreverse pending-parts))
+                        pending-cls
+                        out))
+             (setq pending-parts nil
+                   pending-cls nil))))
+      (while (< pos end)
+        (let* ((next (next-single-property-change pos 'face nil end))
+               (cls (rg/publish--face-to-class (get-text-property pos 'face)))
+               (chunk (buffer-substring-no-properties pos next))
+               (lines (split-string chunk "\n"))
+               (first-line t))
+          (dolist (segment lines)
+            (unless first-line
+              (flush)
+              (push "\n" out))
+            (setq first-line nil)
+            (unless (string-empty-p segment)
+              (when (and pending-parts (not (equal cls pending-cls)))
+                (flush))
+              (setq pending-cls cls)
+              (push segment pending-parts)))
+          (setq pos next)))
+      (flush))
+    (apply #'concat (nreverse out))))
+
+(defun rg/publish--fontify-code (code lang)
+  "Fontify source CODE in LANG using native Emacs font-lock and CSS classes."
+  (when code
+    (let ((mode (rg/publish--lang-mode lang)))
+      (if (not mode)
+          (org-html-encode-plain-text code)
+        (condition-case nil
+            (with-temp-buffer
+              (let ((delay-mode-hooks t)
+                    (inhibit-message t)
+                    (font-lock-maximum-decoration t)
+                    (font-lock-verbose nil))
+                (insert code)
+                (funcall mode)
+                (when (eq mode 'sh-mode)
+                  (let ((shell (downcase (string-trim lang))))
+                    (sh-set-shell (if (member shell '("bash" "zsh")) shell "sh")
+                                  t nil)))
+                (font-lock-set-defaults)
+                (when (eq mode 'emacs-lisp-mode)
+                  (font-lock-add-keywords nil rg/publish--doom-elisp-keywords 'append))
+                (when (eq mode 'sh-mode)
+                  (font-lock-add-keywords nil rg/publish--sh-extra-keywords 'append))
+                (font-lock-fontify-region (point-min) (point-max))
+                (rg/publish--buffer-to-html)))
+          (error (org-html-encode-plain-text code)))))))
+
 (defun rg/publish--export-org-body (source-file)
   "Export SOURCE-FILE to deterministic HTML5 body markup."
   (let ((org-export-with-toc nil)
@@ -124,7 +289,7 @@
         (org-html-doctype "html5")
         (org-html-html5-fancy t)
         (org-html-toplevel-hlevel 2)
-        (org-html-htmlize-output-type nil)
+        (org-html-htmlize-output-type 'css)
         (org-html-validation-link nil)
         (org-html-head-include-default-style nil)
         (org-html-head-include-scripts nil)
@@ -134,7 +299,9 @@
                  (while (rassq next-ref references)
                    (setq next-ref (1+ next-ref)))
                  (prog1 next-ref
-                   (setq next-ref (1+ next-ref))))))
+                   (setq next-ref (1+ next-ref)))))
+              ((symbol-function 'org-html-fontify-code)
+               #'rg/publish--fontify-code))
       (with-temp-buffer
         (insert-file-contents source-file)
         (setq buffer-file-name source-file)
@@ -571,6 +738,9 @@ Returns a list of failure descriptions, or nil when all checks pass."
     (dolist (banned '("solarized-css" "org-info.min.js" "rohit.goswami@aol.com"))
       (when (string-match-p (regexp-quote banned) html)
         (push (format "%s: contains banned legacy reference %s" file banned) errors)))
+    (when (and (string-match-p "<pre class=\"src src-" html)
+               (not (string-match-p "<span class=\"org-" html)))
+      (push (format "%s: source blocks lack font-lock markup" file) errors))
     (setq errors (append errors (rg/publish--check-headings html file)))
     errors))
 
@@ -596,7 +766,10 @@ Signals an error if any invariant fails."
       (when (file-readable-p css-path)
         (let ((css (with-temp-buffer (insert-file-contents css-path) (buffer-string))))
           (when (string-match-p "outline[[:space:]]*:[[:space:]]*\\(none\\|0\\)\\b" css)
-            (push "style.css: contains forbidden outline: none / outline: 0" errors)))))
+            (push "style.css: contains forbidden outline: none / outline: 0" errors))
+          (dolist (syn '("--syn-keyword" ".org-keyword" ".org-comment"))
+            (unless (string-match-p (regexp-quote syn) css)
+              (push (format "style.css: missing syntax token rule %s" syn) errors))))))
     (dolist (page rg/publish-pages)
       (let ((path (expand-file-name (plist-get page :output) out)))
         (when (file-readable-p path)

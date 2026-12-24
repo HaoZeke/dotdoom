@@ -56,6 +56,51 @@
     (should (string-match-p "<loc>https://dotdoom.rgoswami.me/packages.html</loc>" sitemap))
     (should (string-prefix-p "# dotDOOM\n" index-txt))))
 
+(ert-deftest rg-publish-fontifies-elisp-and-doom-macros ()
+  (let* ((code (concat ";; Load theme & package\n"
+                       "(use-package! org-modern\n"
+                       "  :demand t)\n"
+                       "(defun rg/demo (x)\n"
+                       "  \"Line one of doc.\n"
+                       "Line two of doc with <tag> & \\\"quote\\\".\"\n"
+                       "  (when (and x nil)\n"
+                       "    (map! :leader \"x\" #'rg/demo)))\n"))
+         (html (rg/publish--fontify-code code "emacs-lisp")))
+    (should (string-match-p "<span class=\"org-comment\">" html))
+    (should (string-match-p "<span class=\"org-keyword\">use-package!</span>" html))
+    (should (string-match-p "<span class=\"org-type\">org-modern</span>" html))
+    (should (string-match-p "<span class=\"org-builtin\">:demand</span>" html))
+    (should (string-match-p "<span class=\"org-constant\">t</span>" html))
+    (should (string-match-p "<span class=\"org-keyword\">defun</span>" html))
+    (should (string-match-p "<span class=\"org-function-name\">rg/demo</span>" html))
+    (should (string-match-p "<span class=\"org-doc\">" html))
+    (should (string-match-p "<span class=\"org-keyword\">map!</span>" html))
+    (should (string-match-p "&lt;tag&gt; &amp;" html))
+    ;; Every span must stay on a single line so ox-html line splitting stays valid.
+    (should-not (string-match-p "<span[^>]*>[^\n<]*\n" html))))
+
+(ert-deftest rg-publish-fontifies-bash-blocks ()
+  (let* ((code (concat "# Run checks\n"
+                       "if [ -n \"$HOME\" ]; then\n"
+                       "  echo \"hello\"\n"
+                       "fi\n"))
+         (html (rg/publish--fontify-code code "bash")))
+    (should (string-match-p "<span class=\"org-comment" html))
+    (should (string-match-p "<span class=\"org-keyword\">if</span>" html))
+    (should (string-match-p "<span class=\"org-string\">\"hello\"</span>" html))
+    (should-not (string-match-p "<span[^>]*>[^\n<]*\n" html))))
+
+(ert-deftest rg-publish-fontify-handles-unknown-and-plain-lang ()
+  (should (equal (rg/publish--fontify-code "a < b & c" nil) "a &lt; b &amp; c"))
+  (should (equal (rg/publish--fontify-code "a < b" "nonexistent-lang-xyz") "a &lt; b")))
+
+(ert-deftest rg-publish-verify-html-requires-font-lock-on-src-blocks ()
+  (let* ((page (car rg/publish-pages))
+         (body "<h2 id=\"org0000001\">Code</h2><pre class=\"src src-emacs-lisp\">(setq x 1)</pre>")
+         (html (rg/publish--render-page page body))
+         (errors (rg/publish-verify-html html page)))
+    (should (cl-some (lambda (e) (string-match-p "source blocks lack font-lock" e)) errors))))
+
 (ert-deftest rg-publish-export-is-deterministic ()
   (let ((tmp1 (make-temp-file "rg-pub-1-" t))
         (tmp2 (make-temp-file "rg-pub-2-" t)))
@@ -66,7 +111,9 @@
           (dolist (rel '("index.html" "config.html" "packages.html" "robots.txt" "sitemap.xml" "llms.txt"))
             (let ((a (with-temp-buffer (insert-file-contents (expand-file-name rel tmp1)) (buffer-string)))
                   (b (with-temp-buffer (insert-file-contents (expand-file-name rel tmp2)) (buffer-string))))
-              (should (equal a b)))))
+              (should (equal a b))
+              (when (string-suffix-p ".html" rel)
+                (should (string-match-p "<span class=\"org-" a))))))
       (when (file-directory-p tmp1) (delete-directory tmp1 t))
       (when (file-directory-p tmp2) (delete-directory tmp2 t)))))
 

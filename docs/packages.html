@@ -296,8 +296,8 @@ Since it's primarily aimed at <code>doom-emacs</code> let's add their comments.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">;; -*- no-byte-compile: t; -*-
-;;; ~/.config/doom/packages.el
+<pre class="src src-emacs-lisp"><span class="org-comment-delimiter">;; </span><span class="org-comment">-*- no-byte-compile: t; -*-</span>
+<span class="org-comment-delimiter">;;; </span><span class="org-comment">~/.config/doom/packages.el</span>
 </pre>
 </div>
 </div>
@@ -341,7 +341,7 @@ The filename is determined by the <code>SRC</code> block languages.
 Paths are a nightmare on <code>darwin</code> systems which necessitates a separate package <a href="https://github.com/purcell/exec-path-from-shell">for setting things up</a>.
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(cond (IS-MAC (package! exec-path-from-shell)
+<pre class="src src-emacs-lisp">(<span class="org-keyword">cond</span> (<span class="org-constant">IS-MAC</span> (<span class="org-keyword">package!</span> <span class="org-type">exec-path-from-shell</span>)
               ))
 </pre>
 </div>
@@ -361,7 +361,7 @@ dired, from the <a href="https://github.com/domtronn/all-the-icons.el/wiki">all-
 ;; unused: dired +icons uses dirvish nerd-icons, not all-the-icons-dired
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! all-the-icons-dired)
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">all-the-icons-dired</span>)
 </pre>
 </div>
 </div>
@@ -373,7 +373,7 @@ dired, from the <a href="https://github.com/domtronn/all-the-icons.el/wiki">all-
 Not exactly aesthetic, but yeah, for stats.
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! wakatime-mode)
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">wakatime-mode</span>)
 </pre>
 </div>
 </div>
@@ -390,7 +390,7 @@ Not exactly aesthetic, but yeah, for stats.
 <h3 id="org000000a"><span class="done DONE">DONE</span> Magit Delta</h3>
 <div class="outline-text-3" id="text-org000000a">
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! magit-delta)
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">magit-delta</span>)
 </pre>
 </div>
 </div>
@@ -403,9 +403,9 @@ Not exactly aesthetic, but yeah, for stats.
 I guess I just gave up, <a href="https://github.com/wbolster/evil-colemak-basics">from here</a>. Read about why <a href="https://rgoswami.me/posts/colemak-dots-refactor/">here</a>. The visual line mode setup leverages <a href="https://github.com/YourFin/evil-better-visual-line/">this package</a>.
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! evil-colemak-basics :recipe (:branch "main")
-  :pin "70a08ff4c8148c38e0cdc2b89b0316fd504501f6")
-(package! evil-better-visual-line)
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">evil-colemak-basics</span> <span class="org-builtin">:recipe</span> (<span class="org-builtin">:branch</span> <span class="org-string">"main"</span>)
+  <span class="org-builtin">:pin</span> <span class="org-string">"70a08ff4c8148c38e0cdc2b89b0316fd504501f6"</span>)
+(<span class="org-keyword">package!</span> <span class="org-type">evil-better-visual-line</span>)
 </pre>
 </div>
 </div>
@@ -418,7 +418,7 @@ For running shell commands on-save.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! firestarter)
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">firestarter</span>)
 </pre>
 </div>
 </div>
@@ -430,11 +430,11 @@ For running shell commands on-save.
 Using <a href="https://github.com/jdtsmith/eglot-booster">eglot-booster</a>, which in turn needs the <a href="https://github.com/blahgeek/emacs-lsp-booster">binary</a>.
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package!
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span>
   eglot-booster
-  :recipe (
-           :host github
-           :repo "jdtsmith/eglot-booster")
+  <span class="org-builtin">:recipe</span> (
+           <span class="org-builtin">:host</span> github
+           <span class="org-builtin">:repo</span> <span class="org-string">"jdtsmith/eglot-booster"</span>)
   )
 </pre>
 </div>
@@ -455,8 +455,8 @@ keybindings. The notes are <a href="https://rgoswami.me/posts/org-note-workflow"
 Technically not only an org addition, <a href="https://mermaid-js.github.io/mermaid/#/">mermaid is kinda</a> like a souped up <code>ditaa</code>. Naturally there's an <a href="https://github.com/arnm/ob-mermaid">org mode addition</a>.
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! mermaid-mode)
-(package! ob-mermaid)
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">mermaid-mode</span>)
+(<span class="org-keyword">package!</span> <span class="org-type">ob-mermaid</span>)
 </pre>
 </div>
 </div>
@@ -469,8 +469,8 @@ Starfleet answer sidecars are pasted as GitHub-style Markdown, so Org needs a
 GFM backend for fenced source blocks and tables.
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! ox-gfm
-  :recipe (:host github :repo "larstvei/ox-gfm"))
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">ox-gfm</span>
+  <span class="org-builtin">:recipe</span> (<span class="org-builtin">:host</span> github <span class="org-builtin">:repo</span> <span class="org-string">"larstvei/ox-gfm"</span>))
 </pre>
 </div>
 </div>
@@ -482,9 +482,9 @@ GFM backend for fenced source blocks and tables.
 Now I load it here since I don't use <code>+attach</code>.
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! org-download
-  :recipe (:host github
-            :repo "abo-abo/org-download"))
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">org-download</span>
+  <span class="org-builtin">:recipe</span> (<span class="org-builtin">:host</span> github
+            <span class="org-builtin">:repo</span> <span class="org-string">"abo-abo/org-download"</span>))
 </pre>
 </div>
 </div>
@@ -497,9 +497,9 @@ The <a href="https://bitbucket.org/eeeickythump/org-drill/src">actual repo</a> h
 ;; unused: config.org org-drill use-package is :tangle no
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! org-drill
-  :recipe (:host github
-            :repo "hakanserce/org-drill"))
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">org-drill</span>
+  <span class="org-builtin">:recipe</span> (<span class="org-builtin">:host</span> github
+            <span class="org-builtin">:repo</span> <span class="org-string">"hakanserce/org-drill"</span>))
 </pre>
 </div>
 </div>
@@ -511,9 +511,9 @@ The <a href="https://bitbucket.org/eeeickythump/org-drill/src">actual repo</a> h
 This needs to be installed specially, <a href="https://github.com/alphapapa/org-protocol-capture-html">from this repo</a>.
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! org-protocol-capture-html
-  :recipe (:host github
-           :repo "alphapapa/org-protocol-capture-html"))
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">org-protocol-capture-html</span>
+  <span class="org-builtin">:recipe</span> (<span class="org-builtin">:host</span> github
+           <span class="org-builtin">:repo</span> <span class="org-string">"alphapapa/org-protocol-capture-html"</span>))
 </pre>
 </div>
 </div>
@@ -527,15 +527,15 @@ setup and stuff as well so this might move into a tree of it's own.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! org-noter)
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">org-noter</span>)
 </pre>
 </div>
 <p>
 ;; unused: org-noter-supported-modes is only doc-view-mode and pdf-view-mode
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! nov)
-(package! djvu)
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">nov</span>)
+(<span class="org-keyword">package!</span> <span class="org-type">djvu</span>)
 </pre>
 </div>
 
@@ -551,7 +551,7 @@ This actually breaks the <code>pdf-tools</code> bindings.
 This is probably not the best thing in my current setup.. Now part of the <code>init.el</code> setup.
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! org-ref)
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">org-ref</span>)
 </pre>
 </div>
 </div>
@@ -560,7 +560,7 @@ This is probably not the best thing in my current setup.. Now part of the <code>
 <h3 id="org0000016">Org Modern</h3>
 <div class="outline-text-3" id="text-org0000016">
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! org-modern)
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">org-modern</span>)
 </pre>
 </div>
 </div>
@@ -572,9 +572,9 @@ This is probably not the best thing in my current setup.. Now part of the <code>
 Not on MELPA yet. From <a href="https://github.com/swillner/org-gantt">here</a>.
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! org-gantt
-  :recipe (:host github
-            :repo "swillner/org-gantt" :files ("*.el")))
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">org-gantt</span>
+  <span class="org-builtin">:recipe</span> (<span class="org-builtin">:host</span> github
+            <span class="org-builtin">:repo</span> <span class="org-string">"swillner/org-gantt"</span> <span class="org-builtin">:files</span> (<span class="org-string">"*.el"</span>)))
 </pre>
 </div>
 </div>
@@ -587,7 +587,7 @@ Structured org queries with vertico integration. Searches headings, content,
 tags, and properties across files.
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! org-ql)
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">org-ql</span>)
 </pre>
 </div>
 </div>
@@ -599,11 +599,11 @@ tags, and properties across files.
 Not yet on MELPA, but used here to <a href="https://gitlab.com/zzamboni/vita/-/tree/master?ref_type=heads">great effect</a>.
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! org-cv
-  :recipe (:host gitlab
-           :repo "Titan-C/org-cv"
-           :branch "master")
-  :pin "e8de952df7669b38ca475d00fe943ab96d8cfac4")
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">org-cv</span>
+  <span class="org-builtin">:recipe</span> (<span class="org-builtin">:host</span> gitlab
+           <span class="org-builtin">:repo</span> <span class="org-string">"Titan-C/org-cv"</span>
+           <span class="org-builtin">:branch</span> <span class="org-string">"master"</span>)
+  <span class="org-builtin">:pin</span> <span class="org-string">"e8de952df7669b38ca475d00fe943ab96d8cfac4"</span>)
 </pre>
 </div>
 </div>
@@ -615,11 +615,11 @@ Not yet on MELPA, but used here to <a href="https://gitlab.com/zzamboni/vita/-/t
 Not yet on MELPA, but <a href="https://github.com/sje30/essgd">very cool</a>.
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! essgd
-  :recipe (:host github
-           :repo "sje30/essgd"
-           :branch "main")
-  :pin "d9a3729ebaeeeec78984f00508cf2785bc7e8978")
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">essgd</span>
+  <span class="org-builtin">:recipe</span> (<span class="org-builtin">:host</span> github
+           <span class="org-builtin">:repo</span> <span class="org-string">"sje30/essgd"</span>
+           <span class="org-builtin">:branch</span> <span class="org-string">"main"</span>)
+  <span class="org-builtin">:pin</span> <span class="org-string">"d9a3729ebaeeeec78984f00508cf2785bc7e8978"</span>)
 </pre>
 </div>
 </div>
@@ -631,8 +631,8 @@ Not yet on MELPA, but <a href="https://github.com/sje30/essgd">very cool</a>.
 We use async child processes for Org workflows and BibTeX cache refreshes.
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! async)
-(package! org-babel-eval-in-repl)
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">async</span>)
+(<span class="org-keyword">package!</span> <span class="org-type">org-babel-eval-in-repl</span>)
 </pre>
 </div>
 </div>
@@ -644,8 +644,8 @@ We use async child processes for Org workflows and BibTeX cache refreshes.
 This is put here since it only works with <code>org-mode</code> stuff.
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! anki-editor
-  :recipe (:host github :repo "orgtre/anki-editor"))
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">anki-editor</span>
+  <span class="org-builtin">:recipe</span> (<span class="org-builtin">:host</span> github <span class="org-builtin">:repo</span> <span class="org-string">"orgtre/anki-editor"</span>))
 </pre>
 </div>
 </div>
@@ -658,7 +658,7 @@ An <a href="https://gitlab.com/oer/org-re-reveal-ref">extension</a> to <code>org
 ;; unused: :lang org +present is off, so after! org-re-reveal never runs
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! org-re-reveal-ref)
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">org-re-reveal-ref</span>)
 </pre>
 </div>
 </div>
@@ -670,7 +670,7 @@ An <a href="https://gitlab.com/oer/org-re-reveal-ref">extension</a> to <code>org
 <code>+roam2</code> is off in <code>init.el</code>, so this package has no <code>org-roam</code> to attach to.
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">;; (package! org-roam-bibtex)
+<pre class="src src-emacs-lisp"><span class="org-comment-delimiter">;; </span><span class="org-comment">(package! org-roam-bibtex)</span>
 </pre>
 </div>
 </div>
@@ -682,7 +682,7 @@ An <a href="https://gitlab.com/oer/org-re-reveal-ref">extension</a> to <code>org
 This extension seems to be a maintained fork.
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! org-gcal)
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">org-gcal</span>)
 </pre>
 </div>
 </div>
@@ -694,7 +694,7 @@ This extension seems to be a maintained fork.
 Mainly used with <code>ox-hugo</code>
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! citeproc-org)
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">citeproc-org</span>)
 </pre>
 </div>
 </div>
@@ -712,11 +712,11 @@ Use Citar for <code>org-cite</code> insertion and reference actions while keepin
 available for older documents.
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! citar)
-(package! citar-embark)
-(package! ookcite
-  :recipe (:local-repo "~/Git/Github/Tools/ookcite.el"
-           :files ("ookcite.el")))
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">citar</span>)
+(<span class="org-keyword">package!</span> <span class="org-type">citar-embark</span>)
+(<span class="org-keyword">package!</span> <span class="org-type">ookcite</span>
+  <span class="org-builtin">:recipe</span> (<span class="org-builtin">:local-repo</span> <span class="org-string">"~/Git/Github/Tools/ookcite.el"</span>
+           <span class="org-builtin">:files</span> (<span class="org-string">"ookcite.el"</span>)))
 </pre>
 </div>
 </div>
@@ -734,7 +734,7 @@ often though.
 ;; unused: no use-package! / require / zotxt consumer
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! zotxt)
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">zotxt</span>)
 </pre>
 </div>
 </div>
@@ -755,13 +755,13 @@ The configuration and settings are as usual in <code>config.org</code>
 Though reStructured Text is supported natively, there are some quality of life exporters and packages which should be more useful.
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! ox-rst
-  :recipe (:host github
-           :repo "msnoigrs/ox-rst"))
-(package! sphinx-mode
-  :recipe (:host github
-           :repo "Fuco1/sphinx-mode"
-           :files ("*.el")))
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">ox-rst</span>
+  <span class="org-builtin">:recipe</span> (<span class="org-builtin">:host</span> github
+           <span class="org-builtin">:repo</span> <span class="org-string">"msnoigrs/ox-rst"</span>))
+(<span class="org-keyword">package!</span> <span class="org-type">sphinx-mode</span>
+  <span class="org-builtin">:recipe</span> (<span class="org-builtin">:host</span> github
+           <span class="org-builtin">:repo</span> <span class="org-string">"Fuco1/sphinx-mode"</span>
+           <span class="org-builtin">:files</span> (<span class="org-string">"*.el"</span>)))
 </pre>
 </div>
 </div>
@@ -773,7 +773,7 @@ Though reStructured Text is supported natively, there are some quality of life e
 Though the standard <code>doom-emacs</code> module configuration is a sane set of defaults, there are some glaring omissions, most egregious of is the lack of <code>doxygen</code> highlighting.
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! highlight-doxygen)
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">highlight-doxygen</span>)
 </pre>
 </div>
 </div>
@@ -785,7 +785,7 @@ Though the standard <code>doom-emacs</code> module configuration is a sane set o
 ;; unused: config.org quarto-mode use-package is :tangle no
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! quarto-mode)
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">quarto-mode</span>)
 </pre>
 </div>
 </div>
@@ -797,7 +797,7 @@ Though the standard <code>doom-emacs</code> module configuration is a sane set o
 Recently gotten into <code>meson</code> as a nice <code>cmake</code> alternative for smaller projects (maybe larger ones too).
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! meson-mode)
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">meson-mode</span>)
 </pre>
 </div>
 </div>
@@ -809,7 +809,7 @@ Recently gotten into <code>meson</code> as a nice <code>cmake</code> alternative
 A minor upgrade, but annoying without highlighting.
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! xonsh-mode)
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">xonsh-mode</span>)
 </pre>
 </div>
 </div>
@@ -823,9 +823,9 @@ system which <a href="http://gittup.org/tup/tup_vs_mordor.html">scales with the 
 </p>
 
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! tup-mode
-:recipe (:host github
-           :repo "ejmr/tup-mode"))
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">tup-mode</span>
+<span class="org-builtin">:recipe</span> (<span class="org-builtin">:host</span> github
+           <span class="org-builtin">:repo</span> <span class="org-string">"ejmr/tup-mode"</span>))
 </pre>
 </div>
 </div>
@@ -847,9 +847,9 @@ systems.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! salt-mode
-:recipe (:host github
-         :repo "glynnforrest/salt-mode"))
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">salt-mode</span>
+<span class="org-builtin">:recipe</span> (<span class="org-builtin">:host</span> github
+         <span class="org-builtin">:repo</span> <span class="org-string">"glynnforrest/salt-mode"</span>))
 </pre>
 </div>
 </div>
@@ -864,9 +864,9 @@ developer is very responsive to pull requests and the like.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! pkgbuild-mode
-  :recipe (:host github
-            :repo "juergenhoetzel/pkgbuild-mode"))
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">pkgbuild-mode</span>
+  <span class="org-builtin">:recipe</span> (<span class="org-builtin">:host</span> github
+            <span class="org-builtin">:repo</span> <span class="org-string">"juergenhoetzel/pkgbuild-mode"</span>))
 </pre>
 </div>
 </div>
@@ -880,9 +880,9 @@ whole repo.</del>
 Mantained <a href="https://github.com/HaoZeke/lammps-mode">by me</a> now.
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! lammps-mode
-  :recipe (:host github
-                    :repo "HaoZeke/lammps-mode"))
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">lammps-mode</span>
+  <span class="org-builtin">:recipe</span> (<span class="org-builtin">:host</span> github
+                    <span class="org-builtin">:repo</span> <span class="org-string">"HaoZeke/lammps-mode"</span>))
 </pre>
 </div>
 </div>
@@ -894,7 +894,7 @@ Mantained <a href="https://github.com/HaoZeke/lammps-mode">by me</a> now.
 I just like pugs.
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! pug-mode)
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">pug-mode</span>)
 </pre>
 </div>
 </div>
@@ -907,7 +907,7 @@ For building more cross-os stuff. This is the <a href="https://github.com/NixOS/
 into binding and using <a href="https://github.com/travisbhartwell/nix-emacs">nix-emacs</a> as well.
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! nix-mode)
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">nix-mode</span>)
 </pre>
 </div>
 </div>
@@ -919,7 +919,7 @@ into binding and using <a href="https://github.com/travisbhartwell/nix-emacs">ni
 I like <code>vim-script</code>&#x2026; well no I don't but I still use it.
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! vimrc-mode)
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">vimrc-mode</span>)
 </pre>
 </div>
 </div>
@@ -931,10 +931,10 @@ I like <code>vim-script</code>&#x2026; well no I don't but I still use it.
 Currently the languages I care about (apart from Java) are:
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">; Kotlin &gt; Java
-(package! kotlin-mode)
-; Groovy -&gt; Testing
-(package! groovy-mode)
+<pre class="src src-emacs-lisp"><span class="org-comment-delimiter">; </span><span class="org-comment">Kotlin &gt; Java</span>
+(<span class="org-keyword">package!</span> <span class="org-type">kotlin-mode</span>)
+<span class="org-comment-delimiter">; </span><span class="org-comment">Groovy -&gt; Testing</span>
+(<span class="org-keyword">package!</span> <span class="org-type">groovy-mode</span>)
 </pre>
 </div>
 </div>
@@ -947,7 +947,7 @@ Since I use a lot of user systemd units, it makes sense to have pretty
 highlighting.
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! systemd)
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">systemd</span>)
 </pre>
 </div>
 </div>
@@ -959,7 +959,7 @@ highlighting.
 Actually <code>wolfram-mode</code> seems to be able to do more than just syntax highlighting, but at the moment I just need font-locking.
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! wolfram-mode)
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">wolfram-mode</span>)
 </pre>
 </div>
 </div>
@@ -971,8 +971,8 @@ Actually <code>wolfram-mode</code> seems to be able to do more than just syntax 
 For working with <code>.Rmd</code> files and better <code>orgmode</code> R support.
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! poly-R)
-(package! poly-org)
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">poly-R</span>)
+(<span class="org-keyword">package!</span> <span class="org-type">poly-org</span>)
 </pre>
 </div>
 </div>
@@ -984,7 +984,7 @@ For working with <code>.Rmd</code> files and better <code>orgmode</code> R suppo
 Font locking for <code>.smk</code> files as they are evidently called (from <a href="https://github.com/kyleam/snakemake-mode">here</a>).
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! snakemake-mode)
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">snakemake-mode</span>)
 </pre>
 </div>
 </div>
@@ -996,9 +996,9 @@ Font locking for <code>.smk</code> files as they are evidently called (from <a h
 I ended up making one of my own based off of <code>c-mode</code>. This is temporary, pending <a href="https://github.com/capnproto/capnproto/pull/2363">gh(capnproto)-2363</a>.
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! capnp2-mode
-  :recipe (:host github
-           :repo "HaoZeke/capnp2-mode"))
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">capnp2-mode</span>
+  <span class="org-builtin">:recipe</span> (<span class="org-builtin">:host</span> github
+           <span class="org-builtin">:repo</span> <span class="org-string">"HaoZeke/capnp2-mode"</span>))
 </pre>
 </div>
 </div>
@@ -1010,7 +1010,7 @@ I ended up making one of my own based off of <code>c-mode</code>. This is tempor
 Since <code>rattler-build</code> supports <code>.nu</code> for a cross-platform build script.
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! nushell-mode :recipe (:host github :repo "mrkkrp/nushell-mode"))
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">nushell-mode</span> <span class="org-builtin">:recipe</span> (<span class="org-builtin">:host</span> github <span class="org-builtin">:repo</span> <span class="org-string">"mrkkrp/nushell-mode"</span>))
 </pre>
 </div>
 </div>
@@ -1022,7 +1022,7 @@ Since <code>rattler-build</code> supports <code>.nu</code> for a cross-platform 
 Still haven't found a shell I really like.
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! fish-mode)
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">fish-mode</span>)
 </pre>
 </div>
 </div>
@@ -1034,7 +1034,7 @@ Still haven't found a shell I really like.
 Easier to not write repititive <code>yml</code>.
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! nickel-mode)
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">nickel-mode</span>)
 </pre>
 </div>
 </div>
@@ -1048,7 +1048,7 @@ For syntax highlighting and inline builds. <a href="https://github.com/spotify/d
 the image name.
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! dockerfile-mode)
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">dockerfile-mode</span>)
 </pre>
 </div>
 </div>
@@ -1065,8 +1065,8 @@ the image name.
 This is for linting files before submitting to MELPA.
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! package-lint)
-(package! flycheck-package)
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">package-lint</span>)
+(<span class="org-keyword">package!</span> <span class="org-type">flycheck-package</span>)
 </pre>
 </div>
 </div>
@@ -1086,10 +1086,10 @@ These are from <a href="https://github.com/hlissner">hlissner</a>.
 ;; unused: duplicate of Doom :editor snippets doom-snippets
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! emacs-snippets
-  :recipe (:host github
-           :repo "hlissner/emacs-snippets"
-           :files ("*")))
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">emacs-snippets</span>
+  <span class="org-builtin">:recipe</span> (<span class="org-builtin">:host</span> github
+           <span class="org-builtin">:repo</span> <span class="org-string">"hlissner/emacs-snippets"</span>
+           <span class="org-builtin">:files</span> (<span class="org-string">"*"</span>)))
 </pre>
 </div>
 </div>
@@ -1101,10 +1101,10 @@ These are from <a href="https://github.com/hlissner">hlissner</a>.
 These are from the <a href="https://github.com/AndreaCrotti/yasnippet-snippets">official snippets repo</a>.
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! yasnippet-snippets
-  :recipe (:host github
-           :repo "AndreaCrotti/yasnippet-snippets"
-           :files ("*")))
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">yasnippet-snippets</span>
+  <span class="org-builtin">:recipe</span> (<span class="org-builtin">:host</span> github
+           <span class="org-builtin">:repo</span> <span class="org-string">"AndreaCrotti/yasnippet-snippets"</span>
+           <span class="org-builtin">:files</span> (<span class="org-string">"*"</span>)))
 </pre>
 </div>
 </div>
@@ -1117,22 +1117,22 @@ These are from the <a href="https://github.com/AndreaCrotti/yasnippet-snippets">
 Tecosaur ecosystem packages for better org-mode and LaTeX export.
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">;; Syntax highlighting in LaTeX export using Emacs faces (replaces minted/listings)
-(package! engrave-faces)
-;; Reveal hidden org markup (emphasis, links, entities) on cursor
-(package! org-appear :recipe (:host github :repo "awth13/org-appear"))
-;; Context-aware auto-expanding LaTeX snippets in math environments
-(package! aas :recipe (:host github :repo "ymarco/auto-activating-snippets"))
-(package! laas :recipe (:host github :repo "tecosaur/LaTeX-auto-activating-snippets"))
-;; Theme-matching LaTeX PDF exports
-(package! ox-chameleon :recipe (:host github :repo "tecosaur/ox-chameleon"))
-;; Glossaries, acronyms, and index support for org documents
-(package! org-glossary :recipe (:host github :repo "tecosaur/org-glossary"))
-;; Visual latexdiff on org exports with magit integration
-(package! orgdiff :recipe (:host github :repo "tecosaur/orgdiff"))
-;; Include a heading or file by link, and highlight passages into one notes file
-(package! org-transclusion)
-(package! org-remark)
+<pre class="src src-emacs-lisp"><span class="org-comment-delimiter">;; </span><span class="org-comment">Syntax highlighting in LaTeX export using Emacs faces (replaces minted/listings)</span>
+(<span class="org-keyword">package!</span> <span class="org-type">engrave-faces</span>)
+<span class="org-comment-delimiter">;; </span><span class="org-comment">Reveal hidden org markup (emphasis, links, entities) on cursor</span>
+(<span class="org-keyword">package!</span> <span class="org-type">org-appear</span> <span class="org-builtin">:recipe</span> (<span class="org-builtin">:host</span> github <span class="org-builtin">:repo</span> <span class="org-string">"awth13/org-appear"</span>))
+<span class="org-comment-delimiter">;; </span><span class="org-comment">Context-aware auto-expanding LaTeX snippets in math environments</span>
+(<span class="org-keyword">package!</span> <span class="org-type">aas</span> <span class="org-builtin">:recipe</span> (<span class="org-builtin">:host</span> github <span class="org-builtin">:repo</span> <span class="org-string">"ymarco/auto-activating-snippets"</span>))
+(<span class="org-keyword">package!</span> <span class="org-type">laas</span> <span class="org-builtin">:recipe</span> (<span class="org-builtin">:host</span> github <span class="org-builtin">:repo</span> <span class="org-string">"tecosaur/LaTeX-auto-activating-snippets"</span>))
+<span class="org-comment-delimiter">;; </span><span class="org-comment">Theme-matching LaTeX PDF exports</span>
+(<span class="org-keyword">package!</span> <span class="org-type">ox-chameleon</span> <span class="org-builtin">:recipe</span> (<span class="org-builtin">:host</span> github <span class="org-builtin">:repo</span> <span class="org-string">"tecosaur/ox-chameleon"</span>))
+<span class="org-comment-delimiter">;; </span><span class="org-comment">Glossaries, acronyms, and index support for org documents</span>
+(<span class="org-keyword">package!</span> <span class="org-type">org-glossary</span> <span class="org-builtin">:recipe</span> (<span class="org-builtin">:host</span> github <span class="org-builtin">:repo</span> <span class="org-string">"tecosaur/org-glossary"</span>))
+<span class="org-comment-delimiter">;; </span><span class="org-comment">Visual latexdiff on org exports with magit integration</span>
+(<span class="org-keyword">package!</span> <span class="org-type">orgdiff</span> <span class="org-builtin">:recipe</span> (<span class="org-builtin">:host</span> github <span class="org-builtin">:repo</span> <span class="org-string">"tecosaur/orgdiff"</span>))
+<span class="org-comment-delimiter">;; </span><span class="org-comment">Include a heading or file by link, and highlight passages into one notes file</span>
+(<span class="org-keyword">package!</span> <span class="org-type">org-transclusion</span>)
+(<span class="org-keyword">package!</span> <span class="org-type">org-remark</span>)
 </pre>
 </div>
 </div>
@@ -1144,23 +1144,23 @@ Tecosaur ecosystem packages for better org-mode and LaTeX export.
 I like <a href="https://github.com/cdominik/cdlatex">cdlatex</a>.
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! cdlatex)
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">cdlatex</span>)
 </pre>
 </div>
 <p>
 However, better support for symbols can be found in <code>math-symbol-lists</code> as <a href="https://www.emacswiki.org/emacs/TeXInputMethod">discussed here</a>.
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! math-symbol-lists)
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">math-symbol-lists</span>)
 </pre>
 </div>
 <p>
 Also, <a href="https://github.com/johnbcoughlin/calctex">CalcTeX</a> makes life a lot easier, and is faster than calling SymPy or Mathematica.
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! calctex :recipe (:host github :repo "johnbcoughlin/calctex"
-                           :files ("*.el" "calctex/*.el" "calctex-contrib/*.el" "org-calctex/*.el" "vendor"))
-  :pin "784cf911bc96aac0f47d529e8cee96ebd7cc31c9")
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">calctex</span> <span class="org-builtin">:recipe</span> (<span class="org-builtin">:host</span> github <span class="org-builtin">:repo</span> <span class="org-string">"johnbcoughlin/calctex"</span>
+                           <span class="org-builtin">:files</span> (<span class="org-string">"*.el"</span> <span class="org-string">"calctex/*.el"</span> <span class="org-string">"calctex-contrib/*.el"</span> <span class="org-string">"org-calctex/*.el"</span> <span class="org-string">"vendor"</span>))
+  <span class="org-builtin">:pin</span> <span class="org-string">"784cf911bc96aac0f47d529e8cee96ebd7cc31c9"</span>)
 </pre>
 </div>
 </div>
@@ -1176,9 +1176,9 @@ encrypted file under <code>local/</code>.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(package! gptel)
-(package! acp :recipe (:host github :repo "xenodium/acp.el"))
-(package! agent-shell :recipe (:host github :repo "xenodium/agent-shell"))
+<pre class="src src-emacs-lisp">(<span class="org-keyword">package!</span> <span class="org-type">gptel</span>)
+(<span class="org-keyword">package!</span> <span class="org-type">acp</span> <span class="org-builtin">:recipe</span> (<span class="org-builtin">:host</span> github <span class="org-builtin">:repo</span> <span class="org-string">"xenodium/acp.el"</span>))
+(<span class="org-keyword">package!</span> <span class="org-type">agent-shell</span> <span class="org-builtin">:recipe</span> (<span class="org-builtin">:host</span> github <span class="org-builtin">:repo</span> <span class="org-string">"xenodium/agent-shell"</span>))
 </pre>
 </div>
 </div>
