@@ -99,8 +99,8 @@ Clone this repository into the XDG Doom configuration directory, then tangle and
 </p>
 
 <div class="org-src-container">
-<pre class="src src-bash">git clone git@github.com:HaoZeke/dotdoom.git "${XDG_CONFIG_HOME:-$HOME/.config}/doom"
-cd "${XDG_CONFIG_HOME:-$HOME/.config}/doom"
+<pre class="src src-bash">git clone git@github.com:HaoZeke/dotdoom.git <span class="org-string">"${XDG_CONFIG_HOME:-$HOME/.config}/doom"</span>
+<span class="org-builtin">cd</span> <span class="org-string">"${XDG_CONFIG_HOME:-$HOME/.config}/doom"</span>
 scripts/tangle-doom-config
 doom sync
 </pre>
@@ -112,9 +112,9 @@ To verify the local Emacs Lisp modules and prose formatting after making changes
 
 <div class="org-src-container">
 <pre class="src src-bash">scripts/test-local-elisp
-scripts/publish-docs --check
-snapper --native --check --diff README.org CONTRIBUTING.md SECURITY.md
-cog check --from-latest-tag --ignore-merge-commits
+scripts/publish-docs <span class="org-builtin">--check</span>
+snapper <span class="org-builtin">--native</span> <span class="org-builtin">--check</span> <span class="org-builtin">--diff</span> README.org CONTRIBUTING.md SECURITY.md
+cog check <span class="org-builtin">--from-latest-tag</span> <span class="org-builtin">--ignore-merge-commits</span>
 </pre>
 </div>
 </div>
