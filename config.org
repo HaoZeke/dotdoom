@@ -1082,12 +1082,70 @@ These are encrypted with ~gpg~ and are essentially set mostly by ~custom-*~.
 #+END_SRC
 Now we set the customize path.
 #+begin_src emacs-lisp
+(defvar rg/deferred-encrypted-files nil
+  "Alist of (FILE . AFTER-FN) encrypted files deferred during headless startup.")
+
+(defun rg/load-encrypted-or-defer (file &optional after-fn)
+  "Load encrypted FILE and invoke AFTER-FN on success.
+In a headless daemon without a graphic display, cancel GPG pinentry so startup
+never blocks on stdin when gpg-agent has no cached passphrase, and defer FILE
+until the first interactive client frame opens.  Return non-nil if loaded."
+  (when (file-exists-p file)
+    (require 'epg-config)
+    (let* ((headless (and (daemonp) (not (display-graphic-p))))
+           (epg-pinentry-mode (if headless 'cancel epg-pinentry-mode)))
+      (condition-case err
+          (progn
+            (load file nil t)
+            (when (functionp after-fn)
+              (funcall after-fn))
+            t)
+        (error
+         (if headless
+             (progn
+               (message "Deferring %s until first frame (%s)"
+                        file (error-message-string err))
+               (unless (assoc file rg/deferred-encrypted-files)
+                 (setq rg/deferred-encrypted-files
+                       (append rg/deferred-encrypted-files
+                               (list (cons file after-fn)))))
+               (add-hook 'server-after-make-frame-hook
+                         #'rg/load-deferred-encrypted-files)
+               nil)
+           (signal (car err) (cdr err))))))))
+
+(defun rg/load-deferred-encrypted-files ()
+  "Load encrypted files deferred during headless daemon startup."
+  (let ((pending rg/deferred-encrypted-files)
+        (remaining nil))
+    (setq rg/deferred-encrypted-files nil)
+    (dolist (entry pending)
+      (let ((file (car entry))
+            (after-fn (cdr entry)))
+        (condition-case err
+            (progn
+              (when (file-exists-p file)
+                (load file nil t))
+              (when (functionp after-fn)
+                (funcall after-fn)))
+          (error
+           (message "Deferred load of %s failed: %s"
+                    file (error-message-string err))
+           (push entry remaining)))))
+    (setq rg/deferred-encrypted-files (nreverse remaining))
+    (unless rg/deferred-encrypted-files
+      (remove-hook 'server-after-make-frame-hook
+                   #'rg/load-deferred-encrypted-files))))
+
 (after! epa-file
   (setq custom-file (concat doom-private-dir "local/private.el.gpg"))
-  (load custom-file)
-  (rg/bibtex-configure-paths)
-  (rg/zot-bib-enable-auto-refresh)
-  )
+  (let ((after-custom (lambda ()
+                        (when (fboundp 'rg/bibtex-configure-paths)
+                          (rg/bibtex-configure-paths))
+                        (when (fboundp 'rg/zot-bib-enable-auto-refresh)
+                          (rg/zot-bib-enable-auto-refresh)))))
+    (unless (rg/load-encrypted-or-defer custom-file after-custom)
+      (funcall after-custom))))
 #+end_src
 **** MacOS
 On a Mac, when using Nix and Emacs 28, some of the path variables need to be set to find ~gpg~. These should probably be handled through ~doom env~ since the terminal does not have trouble finding ~gpg~.
@@ -3226,7 +3284,7 @@ is loaded when present. A machine without the file is unaffected.
 #+begin_src emacs-lisp :tangle yes
 (let ((f (concat doom-private-dir "local/extra-backends.el.gpg")))
   (when (file-exists-p f)
-    (load f :noerror :nomessage)))
+    (rg/load-encrypted-or-defer f)))
 #+end_src
 
 * Notes
