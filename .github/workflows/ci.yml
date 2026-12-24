@@ -2,20 +2,45 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, develop]
   pull_request:
-    branches: [main]
+    branches: [main, develop]
+
+permissions:
+  contents: read
 
 jobs:
   emacs:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Install Emacs
         run: |
           sudo apt-get update
           sudo apt-get install -y emacs-nox
+
+      - name: Install Snapper
+        env:
+          SNAPPER_VERSION: v0.14.1
+          SNAPPER_ARCHIVE: snapper-fmt-x86_64-unknown-linux-musl.tar.xz
+          SNAPPER_SHA256: 52035f693ecacd5a1995457201d6abc02ea37f3e3bd10996e0f874c0025e2b2b
+        run: |
+          set -euo pipefail
+          tmp_dir="$(mktemp -d)"
+          trap 'rm -rf "$tmp_dir"' EXIT
+          curl --proto '=https' --tlsv1.2 -fsSL \
+            "https://github.com/TurtleTech-ehf/snapper/releases/download/${SNAPPER_VERSION}/${SNAPPER_ARCHIVE}" \
+            -o "${tmp_dir}/${SNAPPER_ARCHIVE}"
+          printf '%s  %s\n' "${SNAPPER_SHA256}" "${tmp_dir}/${SNAPPER_ARCHIVE}" | sha256sum -c -
+          tar -xJf "${tmp_dir}/${SNAPPER_ARCHIVE}" -C "${tmp_dir}"
+          mkdir -p "${HOME}/.local/bin"
+          install -m 0755 "${tmp_dir}"/*/snapper "${HOME}/.local/bin/snapper"
+          echo "${HOME}/.local/bin" >> "${GITHUB_PATH}"
+          "${HOME}/.local/bin/snapper" --version
 
       - name: Check shell scripts
         run: bash -n scripts/tangle-doom-config scripts/test-local-elisp
