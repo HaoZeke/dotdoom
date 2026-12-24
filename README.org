@@ -43,6 +43,11 @@ The ~docs/~ directory is the tracked static site output for this repo; keep
 ~docs/CNAME~ and ~docs/keybase.txt~ with it. The ~reveal/rjs/~ tree is vendored
 reveal.js for Org reveal exports, and ~reveal/extras/~ contains local
 presentation CSS.
+
+Changes land on short-lived topic branches off ~develop~, use Conventional
+Commits checked with ~cog check --from-latest-tag --ignore-merge-commits~, and
+promote from ~develop~ to ~main~ (~--no-ff~) with annotated ~vX.Y.Z~ SemVer tags
+cut via ~cog bump --auto~.
 * Config
 Doom reads ~init.el~, the generated ~config.el~, and the tracked ~packages.el~.
 The maintained commentary lives in [[file:config.org][config.org]] and [[file:packages.org][packages.org]].
