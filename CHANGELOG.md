@@ -7,6 +7,12 @@ releases follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 using annotated `vX.Y.Z` tags maintained with [Cocogitto](https://docs.cocogitto.io/).
 
 - - -
+## [v0.2.1](https://github.com/HaoZeke/dotdoom/compare/v0.2.0..v0.2.1) - 2026-12-24
+#### Bug Fixes
+- (**docs**) restore native Emacs font-lock syntax highlighting for published site - ([4ff04d5](https://github.com/HaoZeke/dotdoom/commit/4ff04d57eb081968bc62e7adf736796e98226730)) - [@HaoZeke](https://github.com/HaoZeke)
+
+- - -
+
 ## [v0.2.0](https://github.com/HaoZeke/dotdoom/compare/v0.1.0..v0.2.0) - 2026-12-24
 #### Features
 - (**docs**) add deterministic HTML5 publisher with SEO, Antics, and Snapper - ([50fdbf0](https://github.com/HaoZeke/dotdoom/commit/50fdbf0862a325b3919abc1091de081050f47a84)) - [@HaoZeke](https://github.com/HaoZeke)
