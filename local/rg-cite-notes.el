@@ -233,7 +233,7 @@ KEY overrides the generated citation key."
     (concat "* " rg/cite-notes-heading-todo " " title tags "\n"
             (rg/cite-notes--drawer properties)
             (format "[[%s][PDF]]\n\n" pdf-file)
-            (format "cite:@%s\n\n" cite-key))))
+            (format "[cite:@%s]\n\n" cite-key))))
 
 (provide 'rg-cite-notes)
 ;;; rg-cite-notes.el ends here

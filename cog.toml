@@ -1,0 +1,39 @@
+# Cocogitto configuration for dotdoom
+
+from_latest_tag = false
+ignore_merge_commits = true
+ignore_fixup_commits = true
+disable_changelog = false
+disable_bump_commit = false
+generate_mono_repository_global_tag = true
+branch_whitelist = ["main"]
+tag_prefix = "v"
+
+pre_bump_hooks = []
+post_bump_hooks = []
+
+[git_hooks]
+
+[commit_types]
+feat = { changelog_title = "Features", bump_minor = true }
+fix = { changelog_title = "Bug Fixes", bump_patch = true }
+security = { changelog_title = "Security", bump_patch = true }
+perf = { changelog_title = "Performance", bump_patch = true }
+refactor = { changelog_title = "Refactoring" }
+docs = { changelog_title = "Documentation" }
+test = { changelog_title = "Tests" }
+build = { changelog_title = "Build & Packaging" }
+ci = { changelog_title = "CI & Automation" }
+style = { changelog_title = "Code Style", omit_from_changelog = true }
+chore = { changelog_title = "Maintenance", omit_from_changelog = true }
+revert = { changelog_title = "Reverts", bump_patch = true }
+
+[changelog]
+path = "CHANGELOG.md"
+template = "remote"
+remote = "github.com"
+repository = "dotdoom"
+owner = "HaoZeke"
+authors = [
+    { signature = "Rohit Goswami", username = "HaoZeke" },
+]

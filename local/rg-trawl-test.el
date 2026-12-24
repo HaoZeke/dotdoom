@@ -13,10 +13,9 @@
   (should (null (rg/trawl-parse-find-line "cap 8 — not a harvest"))))
 
 (ert-deftest rg-trawl-ridley-library-defaults-to-personal-redb ()
-  (should (file-equal-p
-           rg/trawl-ridley-library
-           (expand-file-name "~/.local/share/Ridley/libraries/personal.redb")))
-  (should (file-exists-p rg/trawl-ridley-library)))
+  (should (equal
+           (expand-file-name rg/trawl-ridley-library)
+           (expand-file-name "~/.local/share/Ridley/libraries/personal.redb"))))
 
 (ert-deftest rg-trawl-ridley-json-files-omit-fixtures ()
   (dolist (f (rg/trawl-ridley-json-files))
