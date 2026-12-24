@@ -369,4 +369,5 @@ local/rg_signature.png
 
 # Snippet links into the rg-beamer checkout; that repository owns the templates.
 /snippets/org-mode/org-beamer-rg
+/snippets/org-mode/org-preprint-rg
 /snippets/org-mode/org-report-rg
