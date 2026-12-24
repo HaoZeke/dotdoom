@@ -45,6 +45,9 @@ jobs:
       - name: Check shell scripts
         run: bash -n scripts/tangle-doom-config scripts/test-local-elisp
 
+      - name: Check prose semantic line breaks
+        run: snapper --native --check --diff CONTRIBUTING.md SECURITY.md
+
       - name: Run local ERT
         run: scripts/test-local-elisp
 

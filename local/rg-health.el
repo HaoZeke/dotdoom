@@ -109,6 +109,14 @@
    (t
     (rg/health-item "Colemak" t "global-evil-colemak-basics-mode on"))))
 
+(defun rg/health-snapper ()
+  "Return a health item for Snapper (`snapper' or `snapper-fmt')."
+  (if-let ((program (if (fboundp 'rg/snapper-find-executable)
+                        (rg/snapper-find-executable)
+                      (executable-find "snapper"))))
+      (rg/health-item "Snapper" t (format "found %s" program))
+    (rg/health-item "Snapper" nil "missing snapper / snapper-fmt")))
+
 (defun rg/doom-health-items ()
   "Return local Doom health-check items."
   (append
@@ -116,9 +124,7 @@
     (rg/health-executable "Vale" (or (and (boundp 'rg/vale-executable)
                                           rg/vale-executable)
                                      "vale"))
-    (rg/health-executable "Snapper" (or (and (boundp 'rg/snapper-executable)
-                                             rg/snapper-executable)
-                                        "snapper"))
+    (rg/health-snapper)
     (rg/health-executable "Trawl" (or (and (boundp 'rg/trawl-command)
                                            rg/trawl-command)
                                       "trawl"))
