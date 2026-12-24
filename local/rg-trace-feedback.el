@@ -1,10 +1,13 @@
 ;;; rg-trace-feedback.el --- Loader for private xait trace helpers -*- lexical-binding: t; -*-
 
 (defconst rg/trace-feedback-private-implementation-file
-  (expand-file-name "local/private/rg-trace-feedback.el"
-                    (if (boundp 'doom-private-dir)
-                        doom-private-dir
-                      user-emacs-directory))
+  (or (and load-file-name
+           (expand-file-name "private/rg-trace-feedback.el"
+                             (file-name-directory load-file-name)))
+      (expand-file-name "local/private/rg-trace-feedback.el"
+                        (if (boundp 'doom-private-dir)
+                            doom-private-dir
+                          user-emacs-directory)))
   "Private trace-feedback implementation.")
 
 (defconst rg/trace-feedback-answer-export-file
