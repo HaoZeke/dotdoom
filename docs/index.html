@@ -1,354 +1,268 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
-"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<!-- 2026-06-12 Fri 21:41 -->
-<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>dotDOOM</title>
-<meta name="author" content="Rohit Goswami" />
-<meta name="generator" content="Org Mode" />
-<style type="text/css">
-  #content { max-width: 60em; margin: auto; }
-  .title  { text-align: center;
-             margin-bottom: .2em; }
-  .subtitle { text-align: center;
-              font-size: medium;
-              font-weight: bold;
-              margin-top:0; }
-  .todo   { font-family: monospace; color: red; }
-  .done   { font-family: monospace; color: green; }
-  .priority { font-family: monospace; color: orange; }
-  .tag    { background-color: #eee; font-family: monospace;
-            padding: 2px; font-size: 80%; font-weight: normal; }
-  .timestamp { color: #bebebe; }
-  .timestamp-kwd { color: #5f9ea0; }
-  .org-right  { margin-left: auto; margin-right: 0px;  text-align: right; }
-  .org-left   { margin-left: 0px;  margin-right: auto; text-align: left; }
-  .org-center { margin-left: auto; margin-right: auto; text-align: center; }
-  .underline { text-decoration: underline; }
-  #postamble p, #preamble p { font-size: 90%; margin: .2em; }
-  p.verse { margin-left: 3%; }
-  pre {
-    border: 1px solid #e6e6e6;
-    border-radius: 3px;
-    background-color: #f2f2f2;
-    padding: 8pt;
-    font-family: monospace;
-    overflow: auto;
-    margin: 1.2em;
-  }
-  pre.src {
-    position: relative;
-    overflow: auto;
-  }
-  pre.src:before {
-    display: none;
-    position: absolute;
-    top: -8px;
-    right: 12px;
-    padding: 3px;
-    color: #555;
-    background-color: #f2f2f299;
-  }
-  pre.src:hover:before { display: inline; margin-top: 14px;}
-  /* Languages per Org manual */
-  pre.src-asymptote:before { content: 'Asymptote'; }
-  pre.src-awk:before { content: 'Awk'; }
-  pre.src-authinfo::before { content: 'Authinfo'; }
-  pre.src-c:before { content: 'C'; }
-  pre.src-C:before { content: 'C'; }
-  /* pre.src-C++ doesn't work in CSS */
-  pre.src-clojure:before { content: 'Clojure'; }
-  pre.src-css:before { content: 'CSS'; }
-  pre.src-D:before { content: 'D'; }
-  pre.src-ditaa:before { content: 'ditaa'; }
-  pre.src-dot:before { content: 'Graphviz'; }
-  pre.src-calc:before { content: 'Emacs Calc'; }
-  pre.src-emacs-lisp:before { content: 'Emacs Lisp'; }
-  pre.src-fortran:before { content: 'Fortran'; }
-  pre.src-gnuplot:before { content: 'gnuplot'; }
-  pre.src-haskell:before { content: 'Haskell'; }
-  pre.src-hledger:before { content: 'hledger'; }
-  pre.src-java:before { content: 'Java'; }
-  pre.src-js:before { content: 'JavaScript'; }
-  pre.src-latex:before { content: 'LaTeX'; }
-  pre.src-ledger:before { content: 'Ledger'; }
-  pre.src-lisp:before { content: 'Lisp'; }
-  pre.src-lilypond:before { content: 'Lilypond'; }
-  pre.src-lua:before { content: 'Lua'; }
-  pre.src-matlab:before { content: 'MATLAB'; }
-  pre.src-mscgen:before { content: 'Mscgen'; }
-  pre.src-ocaml:before { content: 'Objective Caml'; }
-  pre.src-octave:before { content: 'Octave'; }
-  pre.src-org:before { content: 'Org mode'; }
-  pre.src-oz:before { content: 'OZ'; }
-  pre.src-plantuml:before { content: 'Plantuml'; }
-  pre.src-processing:before { content: 'Processing.js'; }
-  pre.src-python:before { content: 'Python'; }
-  pre.src-R:before { content: 'R'; }
-  pre.src-ruby:before { content: 'Ruby'; }
-  pre.src-sass:before { content: 'Sass'; }
-  pre.src-scheme:before { content: 'Scheme'; }
-  pre.src-screen:before { content: 'Gnu Screen'; }
-  pre.src-sed:before { content: 'Sed'; }
-  pre.src-sh:before { content: 'shell'; }
-  pre.src-sql:before { content: 'SQL'; }
-  pre.src-sqlite:before { content: 'SQLite'; }
-  /* additional languages in org.el's org-babel-load-languages alist */
-  pre.src-forth:before { content: 'Forth'; }
-  pre.src-io:before { content: 'IO'; }
-  pre.src-J:before { content: 'J'; }
-  pre.src-makefile:before { content: 'Makefile'; }
-  pre.src-maxima:before { content: 'Maxima'; }
-  pre.src-perl:before { content: 'Perl'; }
-  pre.src-picolisp:before { content: 'Pico Lisp'; }
-  pre.src-scala:before { content: 'Scala'; }
-  pre.src-shell:before { content: 'Shell Script'; }
-  pre.src-ebnf2ps:before { content: 'ebfn2ps'; }
-  /* additional language identifiers per "defun org-babel-execute"
-       in ob-*.el */
-  pre.src-cpp:before  { content: 'C++'; }
-  pre.src-abc:before  { content: 'ABC'; }
-  pre.src-coq:before  { content: 'Coq'; }
-  pre.src-groovy:before  { content: 'Groovy'; }
-  /* additional language identifiers from org-babel-shell-names in
-     ob-shell.el: ob-shell is the only babel language using a lambda to put
-     the execution function name together. */
-  pre.src-bash:before  { content: 'bash'; }
-  pre.src-csh:before  { content: 'csh'; }
-  pre.src-ash:before  { content: 'ash'; }
-  pre.src-dash:before  { content: 'dash'; }
-  pre.src-ksh:before  { content: 'ksh'; }
-  pre.src-mksh:before  { content: 'mksh'; }
-  pre.src-posh:before  { content: 'posh'; }
-  /* Additional Emacs modes also supported by the LaTeX listings package */
-  pre.src-ada:before { content: 'Ada'; }
-  pre.src-asm:before { content: 'Assembler'; }
-  pre.src-caml:before { content: 'Caml'; }
-  pre.src-delphi:before { content: 'Delphi'; }
-  pre.src-html:before { content: 'HTML'; }
-  pre.src-idl:before { content: 'IDL'; }
-  pre.src-mercury:before { content: 'Mercury'; }
-  pre.src-metapost:before { content: 'MetaPost'; }
-  pre.src-modula-2:before { content: 'Modula-2'; }
-  pre.src-pascal:before { content: 'Pascal'; }
-  pre.src-ps:before { content: 'PostScript'; }
-  pre.src-prolog:before { content: 'Prolog'; }
-  pre.src-simula:before { content: 'Simula'; }
-  pre.src-tcl:before { content: 'tcl'; }
-  pre.src-tex:before { content: 'TeX'; }
-  pre.src-plain-tex:before { content: 'Plain TeX'; }
-  pre.src-verilog:before { content: 'Verilog'; }
-  pre.src-vhdl:before { content: 'VHDL'; }
-  pre.src-xml:before { content: 'XML'; }
-  pre.src-nxml:before { content: 'XML'; }
-  /* add a generic configuration mode; LaTeX export needs an additional
-     (add-to-list 'org-latex-listings-langs '(conf " ")) in .emacs */
-  pre.src-conf:before { content: 'Configuration File'; }
-
-  table { border-collapse:collapse; }
-  caption.t-above { caption-side: top; }
-  caption.t-bottom { caption-side: bottom; }
-  td, th { vertical-align:top;  }
-  th.org-right  { text-align: center;  }
-  th.org-left   { text-align: center;   }
-  th.org-center { text-align: center; }
-  td.org-right  { text-align: right;  }
-  td.org-left   { text-align: left;   }
-  td.org-center { text-align: center; }
-  dt { font-weight: bold; }
-  .footpara { display: inline; }
-  .footdef  { margin-bottom: 1em; }
-  .figure { padding: 1em; }
-  .figure p { text-align: center; }
-  .equation-container {
-    display: table;
-    text-align: center;
-    width: 100%;
-  }
-  .equation {
-    vertical-align: middle;
-  }
-  .equation-label {
-    display: table-cell;
-    text-align: right;
-    vertical-align: middle;
-  }
-  .inlinetask {
-    padding: 10px;
-    border: 2px solid gray;
-    margin: 10px;
-    background: #ffffcc;
-  }
-  #org-div-home-and-up
-   { text-align: right; font-size: 70%; white-space: nowrap; }
-  textarea { overflow-x: auto; }
-  .linenr { font-size: smaller }
-  .code-highlighted { background-color: #ffff00; }
-  .org-info-js_info-navigation { border-style: none; }
-  #org-info-js_console-label
-    { font-size: 10px; font-weight: bold; white-space: nowrap; }
-  .org-info-js_search-highlight
-    { background-color: #ffff00; color: #000000; font-weight: bold; }
-  .org-svg { }
-</style>
-<link rel="stylesheet" type="text/css" href="https://thomasf.github.io/solarized-css/solarized-dark.min.css" />
-<script defer src="https://antics-api.turtletech.us/antics.js"></script>
-<script src="https://thomasf.github.io/solarized-css/org-info.min.js">
-// @license magnet:?xt=urn:btih:1f739d935676111cfff4b4693e3816e664797050&amp;dn=gpl-3.0.txt GPL-v3-or-Later
-// @license-end
-</script>
-
-<script>
-// @license magnet:?xt=urn:btih:1f739d935676111cfff4b4693e3816e664797050&amp;dn=gpl-3.0.txt GPL-v3-or-Later
-org_html_manager.set("TOC_DEPTH", "3");
-org_html_manager.set("LINK_HOME", "https://rgoswami.me");
-org_html_manager.set("LINK_UP", "");
-org_html_manager.set("LOCAL_TOC", "1");
-org_html_manager.set("VIEW_BUTTONS", "0");
-org_html_manager.set("MOUSE_HINT", "underline");
-org_html_manager.set("FIXED_TOC", "0");
-org_html_manager.set("TOC", "1");
-org_html_manager.set("VIEW", "1");
-org_html_manager.setup();  // activate after the parameters are set
-// @license-end
-</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>dotDOOM - Literate Doom Emacs Configuration</title>
+  <meta name="description" content="Literate Doom Emacs configuration by Rohit Goswami (HaoZeke) with tested Emacs Lisp modules, Snapper prose tools, and reproducible Org docs.">
+  <link rel="canonical" href="https://dotdoom.rgoswami.me/">
+  <meta name="robots" content="index,follow">
+  <meta name="author" content="Rohit Goswami">
+  <meta name="theme-color" content="#004D40" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a2e25" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="dotDOOM">
+  <meta property="og:url" content="https://dotdoom.rgoswami.me/">
+  <meta property="og:title" content="dotDOOM - Literate Doom Emacs Configuration">
+  <meta property="og:description" content="Literate Doom Emacs configuration by Rohit Goswami (HaoZeke) with tested Emacs Lisp modules, Snapper prose tools, and reproducible Org docs.">
+  <meta property="og:image" content="https://dotdoom.rgoswami.me/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="dotDOOM literate Doom Emacs configuration">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="dotDOOM - Literate Doom Emacs Configuration">
+  <meta name="twitter:description" content="Literate Doom Emacs configuration by Rohit Goswami (HaoZeke) with tested Emacs Lisp modules, Snapper prose tools, and reproducible Org docs.">
+  <meta name="twitter:image" content="https://dotdoom.rgoswami.me/og-card.png">
+  <meta name="twitter:image:alt" content="dotDOOM literate Doom Emacs configuration">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+  <script>(function(){try{var t=localStorage.getItem('dotdoom-theme');if(t==='dark'||t==='light'){document.documentElement.dataset.theme=t;return;}}catch(_){}if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){document.documentElement.dataset.theme='dark';}})();</script>
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"dotDOOM","url":"https://dotdoom.rgoswami.me/","description":"Literate Doom Emacs configuration by Rohit Goswami (HaoZeke) with tested Emacs Lisp modules, Snapper prose tools, and reproducible Org docs.","inLanguage":"en","author":{"@type":"Person","name":"Rohit Goswami","alternateName":"HaoZeke","url":"https://rgoswami.me","sameAs":["https://github.com/HaoZeke","https://orcid.org/0000-0002-2393-8056"]}},{"@type":"SoftwareSourceCode","name":"dotdoom","description":"Literate Doom Emacs configuration by Rohit Goswami (HaoZeke) with tested Emacs Lisp modules, Snapper prose tools, and reproducible Org docs.","url":"https://dotdoom.rgoswami.me/","codeRepository":"https://github.com/HaoZeke/dotdoom","programmingLanguage":["Emacs Lisp","Org"],"license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","name":"Rohit Goswami","alternateName":"HaoZeke","url":"https://rgoswami.me","sameAs":["https://github.com/HaoZeke","https://orcid.org/0000-0002-2393-8056"]}}]}</script>
+  <script defer src="https://antics-api.turtletech.us/antics.js" data-errors="true"></script>
+  <script defer src="sembr.js" data-sembr-engine="wasm"></script>
+  <script defer src="site.js"></script>
 </head>
 <body>
-<div id="org-div-home-and-up">
- <a accesskey="h" href=""> UP </a>
- |
- <a accesskey="H" href="https://rgoswami.me"> HOME </a>
-</div><div id="content" class="content">
-<h1 class="title">dotDOOM</h1>
-<div id="table-of-contents" role="doc-toc">
-<h2>Table of Contents</h2>
-<div id="text-table-of-contents" role="doc-toc">
-<ul>
-<li><a href="#orgc6e7c5c">1. What?</a>
-<ul>
-<li><a href="#org5679fe3">1.1. Configuration</a></li>
-<li><a href="#orgde93b6c">1.2. Packages</a></li>
-</ul>
-</li>
-<li><a href="#org6308a4b">2. Why?</a>
-<ul>
-<li><a href="#org6b5ac45">2.1. Who?</a></li>
-</ul>
-</li>
-<li><a href="#org79f9114">3. How?</a></li>
-<li><a href="#org3d4b0a0">4. Maintenance</a></li>
-<li><a href="#org1f83550">5. Config</a></li>
-<li><a href="#orga2893bd">6. License</a></li>
-</ul>
-</div>
-</div>
+  <a class="tt-skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true">
+          <rect x="2" y="2" width="60" height="60" rx="14" fill="#0a2e25" stroke="#80CBC4" stroke-width="3"/>
+          <circle cx="17" cy="44" r="4.5" fill="#F1DB4B"/>
+          <path d="M27 17h11c9 0 15 6.3 15 15s-6 15-15 15H27V17Zm7 6.5v17h4c5 0 8-3.4 8-8.5s-3-8.5-8-8.5h-4Z" fill="#F8F8F6"/>
+        </svg>
+        <span>dotDOOM</span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary">
+        <a href="index.html" aria-current="page">Overview</a>
+        <a href="config.html">Configuration</a>
+        <a href="packages.html">Packages</a>
+        <a href="https://github.com/HaoZeke/dotdoom">GitHub</a>
+      </nav>
+      <div class="header-controls">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Switch color theme">
+          <span data-theme-label>Dark theme</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" class="shell">
+<section class="page-hero">
+  <p class="hero-eyebrow">Literate Doom Emacs</p>
+  <h1>dotDOOM</h1>
+  <p class="hero-lead">Literate Doom Emacs configuration by Rohit Goswami (HaoZeke) with tested Emacs Lisp modules, Snapper prose tools, and reproducible Org docs.</p>
+  <div class="hero-actions"><a class="btn btn-primary" href="config.html">Read config.org</a><a class="btn" href="packages.html">Browse packages.org</a><a class="btn" href="https://github.com/HaoZeke/dotdoom">View repository</a></div>
+</section>
+<section class="quick-grid" aria-label="Quick links">
+  <a class="quick-card" href="config.html">
+    <span class="quick-card-label">config.org</span>
+    <span class="quick-card-title">Literate Configuration</span>
+    <span class="quick-card-desc">Daemon-safe fonts, Colemak ergonomics, Snapper formatting, BibTeX, and Org publishing.</span>
+  </a>
+  <a class="quick-card" href="packages.html">
+    <span class="quick-card-label">packages.org</span>
+    <span class="quick-card-title">Package Declarations</span>
+    <span class="quick-card-desc">Pinned MELPA and Git packages for Org-Roam, scientific writing, and polyglot modes.</span>
+  </a>
+  <a class="quick-card" href="https://github.com/HaoZeke/dotdoom/tree/main/local">
+    <span class="quick-card-label">local/rg-*.el</span>
+    <span class="quick-card-title">Tested Emacs Lisp Modules</span>
+    <span class="quick-card-desc">Modular ERT-verified helpers for Snapper, UI fonts, citations, health checks, and publishing.</span>
+  </a>
+</section>
+    <div class="doc-grid">
+      <article class="doc-content">
 <p>
-This looks better <a href="https://dotdoom.rgoswami.me">on the website</a>.
+Literate <a href="https://github.com/doomemacs/doomemacs">Doom Emacs</a> private configuration maintained by <a href="https://rgoswami.me">Rohit Goswami</a> (<a href="https://github.com/HaoZeke">HaoZeke</a>).
+Read the rendered documentation on <a href="https://dotdoom.rgoswami.me/">dotdoom.rgoswami.me</a>, or browse <a href="config.html">config.org</a> and <a href="packages.html">packages.org</a> directly.
 </p>
-<div id="outline-container-orgc6e7c5c" class="outline-2">
-<h2 id="orgc6e7c5c"><span class="section-number-2">1.</span> What?</h2>
-<div class="outline-text-2" id="text-1">
+<div id="outline-container-org0000001" class="outline-2">
+<h2 id="org0000001">Quickstart</h2>
+<div class="outline-text-2" id="text-org0000001">
 <p>
-This is actually a <a href="https://github.com/hlissner/doom-emacs">doom-emacs</a> private module. I was feeling rather whimsical.
+Clone this repository into the XDG Doom configuration directory, then tangle and sync Doom:
 </p>
-</div>
-<div id="outline-container-org5679fe3" class="outline-3">
-<h3 id="org5679fe3"><span class="section-number-3">1.1.</span> Configuration</h3>
-<div class="outline-text-3" id="text-1-1">
-<p>
-This is <a href="config.html">documented here</a>.
-</p>
-</div>
-</div>
-<div id="outline-container-orgde93b6c" class="outline-3">
-<h3 id="orgde93b6c"><span class="section-number-3">1.2.</span> Packages</h3>
-<div class="outline-text-3" id="text-1-2">
-<p>
-I also document the packages I use in a <a href="packages.html">separately here</a>.
-</p>
-</div>
-</div>
-</div>
-<div id="outline-container-org6308a4b" class="outline-2">
-<h2 id="org6308a4b"><span class="section-number-2">2.</span> Why?</h2>
-<div class="outline-text-2" id="text-2">
-<p>
-<a href="https://github.com/HaoZeke/Dotfiles">My Dotfiles repo</a>, managed with the brilliant <a href="https://github.com/kobus-v-schoor/dotgit">dotgit</a>, was getting rather overwhelmed
-with <code>emacs</code> commits. Also managing snippets with <code>dotgit</code> was not exactly
-pleasant, since each symlink needed to be listed in the <code>filelist</code>.
-</p>
-</div>
-<div id="outline-container-org6b5ac45" class="outline-3">
-<h3 id="org6b5ac45"><span class="section-number-3">2.1.</span> Who?</h3>
-<div class="outline-text-3" id="text-2-1">
-<p>
-I'm <a href="https://orcid.org/0000-0002-2393-8056">Rohit Goswami</a> (or HaoZeke, or rg0swami), and well, if you
-need to know more about why you might want to use my work, check my <a href="https://rgoswami.me">site</a>, or any of the <a href="https://keybase.io/HaoZeke">other sites</a> I manage, or even <a href="https://publons.com/researcher/2911170/rohit-goswami/">my publications</a> or <a href="https://github.com/HaoZeke">my code</a>.
-</p>
-</div>
-</div>
-</div>
-<div id="outline-container-org79f9114" class="outline-2">
-<h2 id="org79f9114"><span class="section-number-2">3.</span> How?</h2>
-<div class="outline-text-2" id="text-3">
-<p>
-Well it just goes where <code>doom</code> expects config files.
-</p>
+
 <div class="org-src-container">
-<pre class="src src-bash"><code><span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">Honestly, this should be $HOME/.config
-</span>git clone git@github.com:HaoZeke/dotdoom $<span style="font-weight: bold; font-style: italic;">HOME</span>/.config/doom
-</code></pre>
+<pre class="src src-bash">git clone git@github.com:HaoZeke/dotdoom.git "${XDG_CONFIG_HOME:-$HOME/.config}/doom"
+cd "${XDG_CONFIG_HOME:-$HOME/.config}/doom"
+scripts/tangle-doom-config
+doom sync
+</pre>
 </div>
-</div>
-</div>
-<div id="outline-container-org3d4b0a0" class="outline-2">
-<h2 id="org3d4b0a0"><span class="section-number-2">4.</span> Maintenance</h2>
-<div class="outline-text-2" id="text-4">
+
 <p>
-The canonical configuration sources are <a href="config.html">config.org</a> and <a href="packages.html">packages.org</a>.
-Run <code>scripts/tangle-doom-config</code> after editing them; it regenerates the ignored
-<code>config.el</code> and the tracked <code>packages.el</code> from those Org sources.
+To verify the local Emacs Lisp modules and prose formatting after making changes:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-bash">scripts/test-local-elisp
+scripts/publish-docs --check
+snapper --native --check --diff README.org CONTRIBUTING.md SECURITY.md
+cog check --from-latest-tag --ignore-merge-commits
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org0000002" class="outline-2">
+<h2 id="org0000002">Architecture</h2>
+<div class="outline-text-2" id="text-org0000002">
+<p>
+Doom loads <code>init.el</code>, the tangled <code>config.el</code> (ignored in Git), and the tracked <code>packages.el</code>.
+All maintained prose and code live in Org sources and modular helpers under <code>local/</code>:
+</p>
+
+<table>
+
+
+<colgroup>
+<col  class="org-left">
+
+<col  class="org-left">
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Path</th>
+<th scope="col" class="org-left">Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left"><code>init.el</code></td>
+<td class="org-left">Enabled Doom modules and startup flags.</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>config.org</code></td>
+<td class="org-left">Literate configuration source that tangles to <code>config.el</code>.</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>packages.org</code></td>
+<td class="org-left">Literate package declarations that tangle to <code>packages.el</code>.</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>local/rg-*.el</code></td>
+<td class="org-left">Standalone tested Emacs Lisp modules (Snapper, Vale, UI, BibTeX, citations, Org capture/visuals, health checks, tangling).</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>local/rg-*-test.el</code></td>
+<td class="org-left">Batch ERT test suites run by <code>scripts/test-local-elisp</code>.</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>local/private.el.gpg</code></td>
+<td class="org-left">GPG-encrypted host-local paths and private custom state.</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>scripts/</code></td>
+<td class="org-left">Reproducible batch runners for ERT testing and Org tangling.</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>docs/</code></td>
+<td class="org-left">Tracked static site output served at <code>dotdoom.rgoswami.me</code> (including <code>CNAME</code> and <code>keybase.txt</code>).</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>reveal/</code></td>
+<td class="org-left">Vendored <code>reveal.js</code> runtime and local CSS themes for Org presentations.</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>snippets/</code></td>
+<td class="org-left">Custom <code>yasnippet</code> templates for scientific and technical writing.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-org0000003" class="outline-2">
+<h2 id="org0000003">Literate Docs</h2>
+<div class="outline-text-2" id="text-org0000003">
+<ul class="org-ul">
+<li><a href="config.html">Configuration (config.org)</a> covers daemon-safe typography, Colemak navigation, scientific writing, BibTeX/Org-Roam workflows, Snapper semantic line breaks, and Org publishing.</li>
+<li><a href="packages.html">Packages (packages.org)</a> documents pinned and extra MELPA/Git packages layered onto Doom.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org0000004" class="outline-2">
+<h2 id="org0000004">Prose and Snapper Integration</h2>
+<div class="outline-text-2" id="text-org0000004">
+<p>
+This repository uses <a href="https://snapper.turtletech.us/">Snapper</a> (<code>.snapperrc.toml</code>) for semantic line breaks across Org, Markdown, LaTeX, reStructuredText, Typst, and AsciiDoc buffers.
+Inside Emacs, <code>SPC S s</code> opens the Snapper transient menu (<code>rg/snapper-menu</code>) for buffer, paragraph, and region formatting, <code>--changed</code> checks, sentence-level <code>sdiff</code>, <code>git-diff</code>, and <code>watch</code> sessions.
+Both <code>snapper</code> and <code>snapper-fmt</code> binaries are supported automatically.
+</p>
+</div>
+</div>
+<div id="outline-container-org0000005" class="outline-2">
+<h2 id="org0000005">Maintenance and Releases</h2>
+<div class="outline-text-2" id="text-org0000005">
+<p>
+The Doom checkout paired with this configuration is core <code>59cdaa32ae933469bb6a1fb3cadee8a988c15968</code> and modules <code>42a04791696482ad0b174602afd2c0be26ccff50</code>.
 </p>
 
 <p>
-Local helper modules live under <code>local/rg-*.el</code> with matching ERT tests. The
-encrypted <code>local/private.el.gpg</code> holds host-local paths and private custom state.
+Changes land on short-lived topic branches off <code>develop</code> using Conventional Commits checked with <code>cog check --from-latest-tag --ignore-merge-commits</code>.
+Releases promote <code>develop</code> to <code>main</code> with <code>--no-ff</code> and cut signed annotated <code>vX.Y.Z</code> SemVer tags via <code>cog bump --auto</code>.
+See <a href="https://github.com/HaoZeke/dotdoom/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> and <a href="https://github.com/HaoZeke/dotdoom/blob/main/SECURITY.md">SECURITY.md</a> for contribution and security policies.
 </p>
-
+</div>
+</div>
+<div id="outline-container-org0000006" class="outline-2">
+<h2 id="org0000006">Author and License</h2>
+<div class="outline-text-2" id="text-org0000006">
 <p>
-The <code>docs/</code> directory is the tracked static site output for this repo; keep
-<code>docs/CNAME</code> and <code>docs/keybase.txt</code> with it. The <code>reveal/rjs/</code> tree is vendored
-reveal.js for Org reveal exports, and <code>reveal/extras/</code> contains local
-presentation CSS.
+Maintained by <a href="https://orcid.org/0000-0002-2393-8056">Rohit Goswami</a> (<a href="https://rgoswami.me">rgoswami.me</a>, <a href="https://github.com/HaoZeke">GitHub</a>, <a href="https://keybase.io/HaoZeke">Keybase</a>).
+Licensed under the <a href="https://choosealicense.com/licenses/mit/">MIT License</a>.
 </p>
 </div>
 </div>
-<div id="outline-container-org1f83550" class="outline-2">
-<h2 id="org1f83550"><span class="section-number-2">5.</span> Config</h2>
-<div class="outline-text-2" id="text-5">
-<p>
-Doom reads <code>init.el</code>, the generated <code>config.el</code>, and the tracked <code>packages.el</code>.
-The maintained commentary lives in <a href="config.html">config.org</a> and <a href="packages.html">packages.org</a>.
-</p>
-</div>
-</div>
-<div id="outline-container-orga2893bd" class="outline-2">
-<h2 id="orga2893bd"><span class="section-number-2">6.</span> License</h2>
-<div class="outline-text-2" id="text-6">
-<p>
-It is a personal configuration. So I guess the <a href="https://choosealicense.com/licenses/mit/">MIT license</a> will do for now.
-</p>
-</div>
-</div>
-</div>
-<div id="postamble" class="status">
-<p class="date">Date: 2020:04:09</p>
-<p class="author">Author: Rohit Goswami</p>
-<p class="date">Created: 2026-06-12 Fri 21:41</p>
-<p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
-</div>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div class="footer-services" role="group" aria-label="Reading mode and site statistics">
+        <button type="button" class="sembr-toggle" aria-pressed="false" title="Toggle semantic line breaks (one sentence per line)">
+          One sentence per line: <span class="sembr-state">off</span>
+        </button>
+        <a class="badge-link" href="https://snapper.turtletech.us/community/">
+          <img src="snapper-badge.svg" width="172" height="36" alt="Read with Snapper" referrerpolicy="no-referrer" loading="lazy">
+        </a>
+        <a class="badge-link" href="https://antics.turtletech.us/">
+          <img src="antics-badge.svg" width="172" height="36" alt="Stats by Antics" referrerpolicy="no-referrer" loading="lazy">
+        </a>
+      </div>
+      <div class="footer-meta">
+        <p>Maintained by <a href="https://rgoswami.me" rel="author">Rohit Goswami (HaoZeke)</a> &middot; MIT License</p>
+        <div class="footer-links">
+          <a href="https://github.com/HaoZeke/dotdoom">Source</a>
+          <a href="llms.txt">llms.txt</a>
+          <a href="sitemap.xml">Sitemap</a>
+          <a href="robots.txt">robots.txt</a>
+        </div>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
