@@ -54,7 +54,7 @@
     (should (string-search ":RIDLEY_ITEM_ID: 01ABC" note))
     (should (string-search ":TRAWL_DOI: 10.5555/turing" note))
     (should (string-search ":AUTHOR: Turing, Alan and Lovelace, Ada" note))
-    (should (string-search "cite:@turing1950" note))))
+    (should (string-search "[cite:@turing1950]" note))))
 
 (provide 'rg-cite-notes-test)
 ;;; rg-cite-notes-test.el ends here
