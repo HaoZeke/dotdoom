@@ -16,6 +16,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: false
 
       - name: Install Emacs
@@ -43,7 +44,7 @@ jobs:
           "${HOME}/.local/bin/snapper" --version
 
       - name: Check shell scripts
-        run: bash -n scripts/tangle-doom-config scripts/test-local-elisp
+        run: bash -n scripts/tangle-doom-config scripts/test-local-elisp scripts/publish-docs
 
       - name: Check prose semantic line breaks
         run: snapper --native --check --diff README.org CONTRIBUTING.md SECURITY.md
@@ -53,3 +54,6 @@ jobs:
 
       - name: Tangle config
         run: scripts/tangle-doom-config
+
+      - name: Verify published site
+        run: scripts/publish-docs --check

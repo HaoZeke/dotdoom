@@ -138,6 +138,7 @@
     "module rg-trace-feedback"
     "module rg-compat"
     "module rg-prose"
+    "module rg-publish"
     "module rg-snapper"
     "module rg-ui"
     "module rg-vale"

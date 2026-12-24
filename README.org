@@ -26,6 +26,7 @@ To verify the local Emacs Lisp modules and prose formatting after making changes
 
 #+begin_src bash
 scripts/test-local-elisp
+scripts/publish-docs --check
 snapper --native --check --diff README.org CONTRIBUTING.md SECURITY.md
 cog check --from-latest-tag --ignore-merge-commits
 #+end_src

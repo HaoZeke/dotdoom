@@ -82,6 +82,7 @@
     rg-trace-feedback
     rg-compat
     rg-prose
+    rg-publish
     rg-snapper
     rg-ui
     rg-vale

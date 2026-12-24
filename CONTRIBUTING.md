@@ -8,9 +8,10 @@
 
 ```bash
 cog check --from-latest-tag --ignore-merge-commits
-bash -n scripts/tangle-doom-config scripts/test-local-elisp
+bash -n scripts/tangle-doom-config scripts/test-local-elisp scripts/publish-docs
 scripts/test-local-elisp
 scripts/tangle-doom-config
+scripts/publish-docs --check
 ```
 
 4. Releases promote `develop` into `main` with `--no-ff` and cut an annotated SemVer tag (`vX.Y.Z`) via `cog bump --auto`.
