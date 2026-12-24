@@ -83,6 +83,7 @@
     rg-compat
     rg-prose
     rg-snapper
+    rg-ui
     rg-vale
     rg-org-visual)
   "Local helper features that config.el load!s, excluding rg-health itself.")
