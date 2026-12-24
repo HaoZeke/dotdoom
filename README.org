@@ -1,55 +1,74 @@
 #+TITLE: dotDOOM
-#+AUTHOR: Rohit Goswami
-#+DATE: 2020:04:09
-#+HTML_LINK_HOME: https://rgoswami.me
-#+HTML_HEAD_EXTRA: <script defer src="https://antics-api.turtletech.us/antics.js"></script>
+#+SUBTITLE: Literate Doom Emacs configuration for Rohit Goswami (HaoZeke)
+#+AUTHOR: Rohit Goswami (HaoZeke) <rgoswami@ieee.org>
+#+DATE: 2020-04-09
+#+HTML_LINK_HOME: https://dotdoom.rgoswami.me
+#+HTML_HEAD_EXTRA: <script defer src="https://antics-api.turtletech.us/antics.js" data-errors="true"></script>
 #+EXPORT_FILE_NAME: index.html
 #+OPTIONS: toc:nil
 #+STARTUP: nofold
 
-This looks better [[https://dotdoom.rgoswami.me][on the website]].
+Literate [[https://github.com/doomemacs/doomemacs][Doom Emacs]] private configuration maintained by [[https://rgoswami.me][Rohit Goswami]] ([[https://github.com/HaoZeke][HaoZeke]]).
+Read the rendered documentation on [[https://dotdoom.rgoswami.me/][dotdoom.rgoswami.me]], or browse [[file:config.org][config.org]] and [[file:packages.org][packages.org]] directly.
 
-* What?
-This is actually a [[https://github.com/hlissner/doom-emacs][doom-emacs]] private module. I was feeling rather whimsical.
-** Configuration
-This is [[file:config.org][documented here]].
-** Packages
-I also document the packages I use in a [[file:packages.org][separately here]].
-* Why?
-[[https://github.com/HaoZeke/Dotfiles][My Dotfiles repo]], managed with the brilliant [[https://github.com/kobus-v-schoor/dotgit][dotgit]], was getting rather overwhelmed
-with ~emacs~ commits. Also managing snippets with ~dotgit~ was not exactly
-pleasant, since each symlink needed to be listed in the ~filelist~.
-** Who?
-I'm [[https://orcid.org/0000-0002-2393-8056][Rohit Goswami]] (or HaoZeke, or rg0swami), and well, if you
-need to know more about why you might want to use my work, check my [[https://rgoswami.me][site]], or any of the [[https://keybase.io/HaoZeke][other sites]] I manage, or even [[https://publons.com/researcher/2911170/rohit-goswami/][my publications]] or [[https://github.com/HaoZeke][my code]].
-* How?
-Well it just goes where ~doom~ expects config files.
-#+BEGIN_SRC bash
-# Honestly, this should be $HOME/.config
-git clone git@github.com:HaoZeke/dotdoom $HOME/.config/doom
-#+END_SRC
-* Maintenance
-The Doom checkout paired with this config is core ~59cdaa32ae933469bb6a1fb3cadee8a988c15968~ and modules ~42a04791696482ad0b174602afd2c0be26ccff50~.
+* Quickstart
 
-The canonical configuration sources are [[file:config.org][config.org]] and [[file:packages.org][packages.org]].
-Run ~scripts/tangle-doom-config~ after editing them; it regenerates the ignored
-~config.el~ and the tracked ~packages.el~ from those Org sources.
+Clone this repository into the XDG Doom configuration directory, then tangle and sync Doom:
 
-Local helper modules live under ~local/rg-*.el~ with matching ERT tests. The
-encrypted ~local/private.el.gpg~ holds host-local paths and private custom state.
-Run ~scripts/test-local-elisp~ to execute the local helper test suite.
+#+begin_src bash
+git clone git@github.com:HaoZeke/dotdoom.git "${XDG_CONFIG_HOME:-$HOME/.config}/doom"
+cd "${XDG_CONFIG_HOME:-$HOME/.config}/doom"
+scripts/tangle-doom-config
+doom sync
+#+end_src
 
-The ~docs/~ directory is the tracked static site output for this repo; keep
-~docs/CNAME~ and ~docs/keybase.txt~ with it. The ~reveal/rjs/~ tree is vendored
-reveal.js for Org reveal exports, and ~reveal/extras/~ contains local
-presentation CSS.
+To verify the local Emacs Lisp modules and prose formatting after making changes:
 
-Changes land on short-lived topic branches off ~develop~, use Conventional
-Commits checked with ~cog check --from-latest-tag --ignore-merge-commits~, and
-promote from ~develop~ to ~main~ (~--no-ff~) with annotated ~vX.Y.Z~ SemVer tags
-cut via ~cog bump --auto~.
-* Config
-Doom reads ~init.el~, the generated ~config.el~, and the tracked ~packages.el~.
-The maintained commentary lives in [[file:config.org][config.org]] and [[file:packages.org][packages.org]].
-* License
-It is a personal configuration. So I guess the [[https://choosealicense.com/licenses/mit/][MIT license]] will do for now.
+#+begin_src bash
+scripts/test-local-elisp
+scripts/publish-docs --check
+snapper --native --check --diff README.org CONTRIBUTING.md SECURITY.md
+cog check --from-latest-tag --ignore-merge-commits
+#+end_src
+
+* Architecture
+
+Doom loads ~init.el~, the tangled ~config.el~ (ignored in Git), and the tracked ~packages.el~.
+All maintained prose and code live in Org sources and modular helpers under ~local/~:
+
+| Path | Role |
+|---|---|
+| ~init.el~ | Enabled Doom modules and startup flags. |
+| ~config.org~ | Literate configuration source that tangles to ~config.el~. |
+| ~packages.org~ | Literate package declarations that tangle to ~packages.el~. |
+| ~local/rg-*.el~ | Standalone tested Emacs Lisp modules (Snapper, Vale, UI, BibTeX, citations, Org capture/visuals, health checks, tangling). |
+| ~local/rg-*-test.el~ | Batch ERT test suites run by ~scripts/test-local-elisp~. |
+| ~local/private.el.gpg~ | GPG-encrypted host-local paths and private custom state. |
+| ~scripts/~ | Reproducible batch runners for ERT testing and Org tangling. |
+| ~docs/~ | Tracked static site output served at ~dotdoom.rgoswami.me~ (including ~CNAME~ and ~keybase.txt~). |
+| ~reveal/~ | Vendored ~reveal.js~ runtime and local CSS themes for Org presentations. |
+| ~snippets/~ | Custom ~yasnippet~ templates for scientific and technical writing. |
+
+* Literate Docs
+
+- [[file:config.org][Configuration (config.org)]] covers daemon-safe typography, Colemak navigation, scientific writing, BibTeX/Org-Roam workflows, Snapper semantic line breaks, and Org publishing.
+- [[file:packages.org][Packages (packages.org)]] documents pinned and extra MELPA/Git packages layered onto Doom.
+
+* Prose and Snapper Integration
+
+This repository uses [[https://snapper.turtletech.us/][Snapper]] (~.snapperrc.toml~) for semantic line breaks across Org, Markdown, LaTeX, reStructuredText, Typst, and AsciiDoc buffers.
+Inside Emacs, ~SPC S s~ opens the Snapper transient menu (~rg/snapper-menu~) for buffer, paragraph, and region formatting, ~--changed~ checks, sentence-level ~sdiff~, ~git-diff~, and ~watch~ sessions.
+Both ~snapper~ and ~snapper-fmt~ binaries are supported automatically.
+
+* Maintenance and Releases
+
+The Doom checkout paired with this configuration is core ~59cdaa32ae933469bb6a1fb3cadee8a988c15968~ and modules ~42a04791696482ad0b174602afd2c0be26ccff50~.
+
+Changes land on short-lived topic branches off ~develop~ using Conventional Commits checked with ~cog check --from-latest-tag --ignore-merge-commits~.
+Releases promote ~develop~ to ~main~ with ~--no-ff~ and cut signed annotated ~vX.Y.Z~ SemVer tags via ~cog bump --auto~.
+See [[file:CONTRIBUTING.md][CONTRIBUTING.md]] and [[file:SECURITY.md][SECURITY.md]] for contribution and security policies.
+
+* Author and License
+
+Maintained by [[https://orcid.org/0000-0002-2393-8056][Rohit Goswami]] ([[https://rgoswami.me][rgoswami.me]], [[https://github.com/HaoZeke][GitHub]], [[https://keybase.io/HaoZeke][Keybase]]).
+Licensed under the [[https://choosealicense.com/licenses/mit/][MIT License]].

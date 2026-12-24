@@ -1,8 +1,8 @@
 #+TITLE: Literate doom-emacs config
-#+AUTHOR: Rohit Goswami (HaoZeke) <rohit.goswami@aol.com>
+#+AUTHOR: Rohit Goswami (HaoZeke) <rgoswami@ieee.org>
 #+DATE: 2020:04:09
 #+HTML_LINK_HOME: https://dotdoom.rgoswami.me
-#+HTML_HEAD_EXTRA: <script defer src="https://antics-api.turtletech.us/antics.js"></script>
+#+HTML_HEAD_EXTRA: <script defer src="https://antics-api.turtletech.us/antics.js" data-errors="true"></script>
 #+PROPERTY: header-args :tangle yes :results none
 #+OPTIONS: toc:nil
 
@@ -174,98 +174,35 @@
     - [[#functions-1][Functions]]
     - [[#templates][Templates]]
 
-** About
+* About
 This is a literate config file for [[https://github.com/hlissner/doom-emacs][doom-emacs]] by ~hlinssner~. This is meant to
 be used with the =develop= branch. Much of the basic setup is pulled from the
 [[https://github.com/gilbertw1/emacs-literate-starter][emacs literate starter]] by =gilbertw1=. The [[file:packages.org][companion packages page]] describes the
 basic package setup, while the ~init.el~ is described on [[file:index.html][the project homepage]].
-*** About that TOC..
-So as mentioned [[https:https://github.com/snosov1/toc-org/issues/35][here]] there is trouble when ~org-export~ tries to create files
+** About that TOC..
+So as mentioned [[https://github.com/snosov1/toc-org/issues/35][here]] there is trouble when ~org-export~ tries to create files
 while keeping the ~org-toc~ tag.
 
 It's not really a problem since ~org-export~ actually generates a TOC for the
 files anyway.
 
-** Personal Information
+* Personal Information
 Let's set some variables with basic user information.
 #+BEGIN_SRC emacs-lisp
 (setq user-full-name "Rohit Goswami (HaoZeke)"
-      user-mail-address "rohit.goswami@aol.com")
+      user-mail-address "rgoswami@ieee.org")
 #+END_SRC
 * Doom Emacs Stuff
 ** Visual tweaks
 *** Font Faces
-Start by becoming resolution aware [fn:: Kanged from [[https://github.com/ztlevi/doom-config/blob/2c4841dcd722e80eafdfd58218017de43a52be2e/%2Bui.el#L44][here]]].
+Typography and resolution scaling live in ~local/rg-ui.el~ so both standalone GUI frames and headless ~emacs --fg-daemon~ sessions apply fonts cleanly.
+It selects the first installed monospace family (~Intel One Mono~, ~JetBrains Mono~, ~AtkinsonHyperlegibleMono Nerd Font~, ~Cascadia Code PL~, falling back to ~Droid Sans Mono~) and pairs it with ~Atkinson Hyperlegible Next~ for variable-pitch prose and ~Symbola~ for Unicode fallback.
+When running under a daemon, font configuration defers to the first graphical ~emacsclient~ frame via ~after-make-frame-functions~ instead of being skipped at startup.
 #+begin_src emacs-lisp
-(setq resolution-factor 1.11) ;; default
-(when (display-graphic-p)
-  (setq resolution-factor (eval (/ (x-display-pixel-height) 1080.0)))
-  )
-(setq base-font-size 27.0)
-(defvar hz/font-setup-verbose 'nil
-  "If non-nil, display verbose messages about font setup.")
-#+end_src
-
-Now to find and set fonts.
-#+begin_src emacs-lisp
-(when (display-graphic-p)
-  (let ((font-list '("Intel One Mono"
-                     "Cascadia Code PL"
-                     "Attribute Mono"
-                     "OperatorMono Nerd Font"
-                     "Droid Sans Mono"
-                     "Droid Sans Fallback"))
-        (found-font nil))
-
-    (dolist (font-name font-list)
-      (if (find-font (font-spec :name font-name))
-          (progn
-            (setq user-font font-name)
-            (setq found-font t))
-        (when hz/font-setup-verbose
-          (message "Font '%s' does not exist!" font-name))))
-
-    (unless found-font
-      (warn "No suitable font found. Using system defaults."))
-
-    ;; Set the font weight based on the found font
-    (setq user-font-weight
-          (cond
-           ((string= user-font "Droid Sans Mono") 'medium)
-           (t 'normal)))
-
-    ;; Set up the fonts using the found font and resolution factor
-    (setq doom-font (font-spec :family user-font
-                               :weight user-font-weight
-                               :size (eval (round (* base-font-size resolution-factor))))
-          doom-big-font (font-spec :family user-font
-                                   :weight user-font-weight
-                                   :size (eval (round (* (+ base-font-size 4) resolution-factor))))
-          doom-variable-pitch-font (font-spec :family user-font
-                                              :weight user-font-weight
-                                              :size (eval (round (* (- base-font-size 1) resolution-factor))))
-          doom-modeline-height (eval (round (* 36 resolution-factor)))
-
-          )
-    ))
+(load! "local/rg-ui")
+(rg/ui-install-font-hooks)
 #+end_src
 Also ~doom-big-font-mode~ with ~SPC t b~ is very useful [fn:: This post has [[https://discourse.doomemacs.org/t/keeping-font-size-everywhere/2799/2][good notes]]].
-**** Unicode Fonts
-The ~unicode~ module uses ~doom-font~ for everything, but still needs a fallback
-font.
-#+BEGIN_SRC emacs-lisp
-(setq doom-unicode-font (font-spec :family "Symbola"
-                                   :size (eval (round (* (- base-font-size 2) resolution-factor)))))
-#+END_SRC
-Now that [[https://github.com/hlissner/doom-emacs/pull/861][this]] is merged...
-#+begin_src emacs-lisp
-(defun hz/setup-font-sets ()
-  "Ensure fontsets for unicode fallback are configured correctly."
-  (when (and doom-unicode-font (fboundp 'set-fontset-font))
-    (set-fontset-font t 'unicode doom-unicode-font nil 'append)))
-
-(add-hook 'after-setting-font-hook #'hz/setup-font-sets)
-#+end_src
 *** Helm and Childframes
 I prefer the regular diminished font size, even for the childframes.
 #+BEGIN_SRC emacs-lisp :tangle no
@@ -2680,64 +2617,11 @@ These are to help setup org-mode workflows.
   (setq org-publish-project-alist nil))
 #+END_SRC
 *** dotdoom
-This is used to generate plain HTML for my [[https://github.com/HaoZeke/dotdoom][dotdoom repo]]. The setup is taken from
-the [[https://orgmode.org/worg/org-tutorials/org-publish-html-tutorial.html#fn.3][worg documentation]] and [[https://github.com/shishougang/wiki/blob/gh-pages/src/notes-init.el][this repository]]. It so turns out that we can host the
-entire thing from the master branch on GitHub, but only if it is in a ~docs/~
-subfolder... Plus ~org-html-export-to-html~ does not accept filenames which was
-a real bummer.
+The static documentation site at [[https://dotdoom.rgoswami.me/][dotdoom.rgoswami.me]] is built deterministically from ~README.org~, ~config.org~, and ~packages.org~ by ~local/rg-publish.el~ (~scripts/publish-docs~).
+It emits accessible HTML5 pages with self-hosted ~Atkinson Hyperlegible Next~ and ~JetBrains Mono~ fonts, light/dark theming, a filterable section sidebar, Snapper's ~sembr.js~ reader toggle, Antics analytics, and SEO/GEO manifests (~robots.txt~, ~sitemap.xml~, ~llms.txt~) while preserving ~docs/CNAME~ and ~docs/keybase.txt~.
 #+BEGIN_SRC emacs-lisp
-; dotdoom publishing
-; This is a rather harmless useful variable
-(setq dotdoom-root-dir "~/.config/doom/")
-(setq dotdoom-publish-dir  (concat dotdoom-root-dir "docs"))
-#+END_SRC
-Now that the variables are set, we can move on to actually setting up the rest
-of the export, this includes my own analytics and stuff. Infact maybe the
-analytics would be better handled by offloading the damn thing to [[https://netlify.com][Netlify]],
-though their recent changes to the TOS are worrying, so Microsoft owned GitHub
-seems to be the better option for now.
-**** Org Setup
-It turns out that each part of the site which needs a separate publish function
-needs to be added to the ~org-publish-project-alist~ so we will define each rule.
-#+BEGIN_SRC emacs-lisp
-(add-to-list 'org-publish-project-alist
-             `("dotdoom-org"
-               :base-directory ,dotdoom-root-dir
-               :publishing-directory ,dotdoom-publish-dir
-               :base-extension "org"
-               :infojs-opt "view:t toc:t ltoc:t mouse:underline buttons:0 path:https://thomasf.github.io/solarized-css/org-info.min.js"
-               :html-head "<link rel=\"stylesheet\" type=\"text/css\" href=\"https://thomasf.github.io/solarized-css/solarized-dark.min.css\" />"
-               :recursive t
-               :publishing-function org-html-publish-to-html
-               :auto-index nil ; I make my own from the readme.org
-               ;; :html-head-include-default-style nil ; supresses the rest
-               ;; :index-filename "README.org"
-               ;; :index-title "index"
-               ;; :auto-sitemap t                ; Generate sitemap.org automagically...
-               ;; :sitemap-filename "index.org"  ; ... call it sitemap.org (it's the default)...
-               ;; :sitemap-title "index"         ; ... with title 'sitemap'.
-               :link-home "index.html"))
-#+END_SRC
-**** Static Content
-We will at the very least need the ~.txt~ files to be transferred as is for
-keybase.
-#+BEGIN_SRC emacs-lisp
-(add-to-list 'org-publish-project-alist
-      `("dotdoom-static"
-         :base-directory ,dotdoom-root-dir
-         :publishing-directory ,dotdoom-publish-dir
-         :base-extension "txt"
-         :recursive nil
-         :publishing-function org-publish-attachment))
-#+END_SRC
-**** Inherit and Combine
-Now we compose the previous projects, keeping in mind the fact that they are in the
-LTR order of preference.
-#+BEGIN_SRC emacs-lisp
-(add-to-list 'org-publish-project-alist
-      `("dotdoom"
-        :components ("dotdoom-org" "dotdoom-static")
-        ))
+(load! "local/rg-publish")
+(rg/publish-register-org-project)
 #+END_SRC
 *** Firestarter
 Since I switched to [[https://rgoswami.me/posts/nix-r-devtools/][using Nix for R]] I needed a way to reload my system-wide
@@ -2812,7 +2696,7 @@ Basically this set's ~uvx~ up for most of the tooling.
 * R Helpers
 This section is essentially to configure working with ~R~ above and beyond the
 default ~ess~ configuration supplied by ~doom-emacs~.
-*** R Markdown
+** R Markdown
 Basically only ~poly-markdown~ for ~rmd~ files.
 #+BEGIN_SRC emacs-lisp
 ;; Load
@@ -2834,7 +2718,7 @@ Basically only ~poly-markdown~ for ~rmd~ files.
       ))
   )
 #+END_SRC
-*** DONE Rmd to Rorg
+** DONE Rmd to Rorg
 The idea is to replace ~md~ completely with ~org~. Since ~polymode~ is pretty finicky for most of my ~org~ files, I will ensure it is only enabled for ~Rorg~ files.
 #+BEGIN_SRC emacs-lisp
 (use-package! poly-org
@@ -2859,7 +2743,7 @@ The idea is to replace ~md~ completely with ~org~. Since ~polymode~ is pretty fi
       ))
   )
 #+END_SRC
-*** Keybindings
+** Keybindings
 #+begin_src emacs-lisp
 (defun then_R_operator ()
   "Insert %>% in an ESS buffer.
@@ -2882,7 +2766,7 @@ Portions of this section are to be mirrored in [[file:local/async-ox.el][the asy
 also why here it's better to *not* use very _doom_ specific code. I think it
 would be a lot better to just work these into a single literate block instead of
 maintaining two different sets of syntax.
-*** Async Config
+** Async Config
 This is essentially the same, only some extra packages are added.
 #+BEGIN_SRC emacs-lisp :noweb yes :tangle local/async-ox.el
 ;;; autoExport.el --- For async exports -*- lexical-binding: t; -*-
@@ -2963,7 +2847,7 @@ This is essentially the same, only some extra packages are added.
 (provide 'autoExport)
 ;;; autoExport.el ends here
 #+END_SRC
-*** Path Additions
+** Path Additions
 Due to my recent switch to using ~tlmgr~, I had to make some modifications to
 the ~emacs~ path.
 #+NAME: orgPaths
@@ -2979,7 +2863,7 @@ the ~emacs~ path.
     (setenv "PATH" (concat (getenv "PATH") ":" texlive-path))
     ))
 #+END_SRC
-*** Config
+** Config
 This is the part which is exported normally.
 #+NAME: orgConf
 #+BEGIN_SRC emacs-lisp :noweb yes
@@ -3051,7 +2935,7 @@ This is really ad-hoc right now and from [[https://www.reddit.com/r/emacs/commen
 ** LaTeX Preview for Org mode
 Basically I need to see math and physics. Originally borrowed from [[https://emacs.stackexchange.com/questions/30341/how-do-i-customize-the-process-that-gets-triggered-in-org-preview-latex-fragment][this
 stackexchange]] question.
-**** Process
+*** Process
 #+BEGIN_SRC emacs-lisp :tangle no
 ;; Superseded by dvisvgm-tectonic process defined in Org Config section
 '(org-preview-latex-process-alist
@@ -3081,7 +2965,7 @@ stackexchange]] question.
      :image-converter
      ("convert -density %D -trim -antialias %f -quality 100 %O")))))
 #+END_SRC
-**** Packages
+*** Packages
 These are required to view math properly.
 ** Math support
 This is from [[https://www.reddit.com/r/emacs/comments/8tjgtu/cdlatex_and_general_latex_completion_with_company/][this reddit]] thread.
@@ -3236,9 +3120,12 @@ This includes settings for both flycheck and the packages it needs.
        (:prefix ("s" . "Snapper")
         :desc "Menu" "m" #'rg/snapper-menu
         :desc "Format buffer" "f" #'rg/snapper-format-buffer
+        :desc "Format paragraph" "p" #'rg/snapper-format-paragraph
         :desc "Format region" "r" #'rg/snapper-format-region
         :desc "Check buffer" "c" #'rg/snapper-check-buffer
+        :desc "Check changed" "C" #'rg/snapper-check-changed
         :desc "Git diff" "d" #'rg/snapper-git-diff
+        :desc "Sentence diff" "s" #'rg/snapper-sdiff
         :desc "Watch" "w" #'rg/snapper-watch)
        (:prefix ("b" . "BibTeX")
         :desc "Insert citation" "i" #'citar-insert-citation

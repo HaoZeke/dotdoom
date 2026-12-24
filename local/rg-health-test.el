@@ -16,6 +16,14 @@
       (should (eq (plist-get item :status) 'ok))
       (should (string-match-p "/usr/bin/vale" (plist-get item :detail))))))
 
+(ert-deftest rg-health-snapper-accepts-snapper-fmt-fallback ()
+  (cl-letf (((symbol-function 'executable-find)
+             (lambda (program)
+               (and (equal program "snapper-fmt") "/usr/local/bin/snapper-fmt"))))
+    (let ((item (rg/health-snapper)))
+      (should (eq (plist-get item :status) 'ok))
+      (should (string-match-p "snapper-fmt" (plist-get item :detail))))))
+
 (ert-deftest rg-health-bibtex-check-repairs-raw-cache-only ()
   (let ((source "/tmp/rg-health-source.bib")
         (cache "/tmp/rg-health-cache.bib")
@@ -130,7 +138,9 @@
     "module rg-trace-feedback"
     "module rg-compat"
     "module rg-prose"
+    "module rg-publish"
     "module rg-snapper"
+    "module rg-ui"
     "module rg-vale"
     "module rg-org-visual")
   "config.el load! helpers that rg/health-local-modules must gate.")

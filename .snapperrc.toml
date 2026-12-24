@@ -1,0 +1,11 @@
+# Snapper semantic line break configuration for dotdoom
+max_width = 0
+clause_breaks = false
+extra_abbreviations = ["e.g.", "i.e.", "vs.", "etc.", "Dr.", "Prof.", "Fig.", "Eq."]
+ignore = [
+    "CHANGELOG.md",
+    "docs/**",
+    "reveal/**",
+    "snippets/**",
+    ".vault/**",
+]
